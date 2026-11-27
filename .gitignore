@@ -9,3 +9,5 @@ dist
 public/images/brochures/
 public/images/creative/brochures/
 assets-source/
+.vercel
+.env*
