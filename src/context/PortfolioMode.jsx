@@ -29,14 +29,17 @@ export function PortfolioModeProvider({ children }) {
     window.history.replaceState(window.history.state, '', url);
   }, [mode]);
 
-  const setMode = useCallback((nextMode) => {
-    if (!VALID_MODES.includes(nextMode)) return;
-    setModeState((prev) => {
-      if (prev === nextMode) return prev;
-      trackEvent('mode_switch', { from: prev, to: nextMode });
-      return nextMode;
-    });
-  }, []);
+  const setMode = useCallback(
+    (nextMode) => {
+      if (!VALID_MODES.includes(nextMode) || nextMode === mode) return;
+      trackEvent('mode_switch', { from: mode, to: nextMode });
+      setModeState(nextMode);
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [mode]
+  );
 
   const value = useMemo(
     () => ({

@@ -36,12 +36,12 @@ const galleryItems = [
   },
   {
     id: 4,
-    title: 'Instant Volume Hair Salon Offer',
+    title: 'Lash Extensions — Salon Promo Creative',
     category: 'Salon & Beauty',
     client: 'Reign Beauty Bar, Dubai',
-    desc: 'Salon offer poster promoting the Instant Volume hair treatment at Reign Beauty Bar in Dubai.',
+    desc: 'Salon promo poster answering “Why choose Lash Extensions?” for Reign Beauty Bar in Dubai.',
     image: '/images/creative/posters/D3FAF897-3B8D-43B9-BA7D-ACF1F8F9635F.png',
-    tags: ['Salon Offers', 'Hair Volume', 'Promotional Poster'],
+    tags: ['Lash Extensions', 'Salon Offers', 'Promotional Poster'],
   },
   {
     id: 5,
@@ -165,56 +165,68 @@ export default function CreativeWork() {
         {/* Masonry / Grid */}
         <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           <AnimatePresence mode="popLayout">
-            {filtered.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
-              >
-                <GlassCard
-                  onClick={() => openLightbox(idx)}
-                  className="overflow-hidden group cursor-pointer p-0"
-                  glow="gold"
+            {filtered.map((item, idx) => {
+              // With 7 exact posters the last row has one card. Center it
+              // instead of leaving two empty slots in the 3-column grid.
+              const isOrphan =
+                idx === filtered.length - 1 && filtered.length % 3 === 1;
+
+              return (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.3 }}
+                  className={
+                    isOrphan
+                      ? 'sm:col-span-2 lg:col-span-1 lg:col-start-2'
+                      : ''
+                  }
                 >
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#0E1320]">
-                    <picture>
-                      <source
-                        srcSet={item.image.replace(/\.(png|jpg|jpeg)$/, '.webp')}
-                        type="image/webp"
-                      />
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        loading="lazy"
-                        decoding="async"
-                        width="600"
-                        height="800"
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </picture>
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070A12] via-transparent to-transparent opacity-70 group-hover:opacity-40 transition-opacity" />
-                    <button
-                      type="button"
-                      className="absolute top-3 end-3 p-2 rounded-full bg-[#070A12]/80 text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-all border border-white/10"
-                      aria-label={`Inspect full poster: ${item.title}`}
-                    >
-                      <FiMaximize2 size={15} />
-                    </button>
-                    <div className="absolute bottom-3 start-3 end-3 space-y-1 text-start">
-                      <span className="text-[10px] font-mono text-[#D4AF37] bg-black/60 px-2 py-0.5 rounded">
-                        {item.category}
-                      </span>
-                      <h4 className="text-base font-bold font-heading text-white truncate">
-                        {item.title}
-                      </h4>
+                  <GlassCard
+                    onClick={() => openLightbox(idx)}
+                    className="overflow-hidden group cursor-pointer p-0 h-full"
+                    glow="gold"
+                  >
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#0E1320]">
+                      <picture>
+                        <source
+                          srcSet={item.image.replace(/\.(png|jpg|jpeg)$/, '.webp')}
+                          type="image/webp"
+                        />
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          decoding="async"
+                          width="600"
+                          height="800"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </picture>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#070A12] via-transparent to-transparent opacity-70 group-hover:opacity-40 transition-opacity" />
+                      <button
+                        type="button"
+                        className="absolute top-3 end-3 p-2 rounded-full bg-[#070A12]/80 text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-all border border-white/10"
+                        aria-label={`Inspect full poster: ${item.title}`}
+                      >
+                        <FiMaximize2 size={15} />
+                      </button>
+                      <div className="absolute bottom-3 start-3 end-3 space-y-1 text-start">
+                        <span className="text-[10px] font-mono text-[#D4AF37] bg-black/60 px-2 py-0.5 rounded">
+                          {item.category}
+                        </span>
+                        <h4 className="text-base font-bold font-heading text-white truncate">
+                          {item.title}
+                        </h4>
+                      </div>
                     </div>
-                  </div>
-                </GlassCard>
-              </motion.div>
-            ))}
+                  </GlassCard>
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
       </div>

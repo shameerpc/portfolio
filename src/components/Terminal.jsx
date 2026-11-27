@@ -84,17 +84,22 @@ export default function Terminal() {
     { type: 'output', text: 'Type "help" or click a command below to explore.' },
   ]);
   const [inputVal, setInputVal] = useState('');
-  const bottomRef = useRef(null);
+  const logRef = useRef(null);
   const inputRef = useRef(null);
+  const hasRunCommand = useRef(false);
 
+  // Only scroll the terminal log after an explicit command. Scrolling on mount
+  // (or on mode remount) used to yank the whole page down to the console.
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (!hasRunCommand.current || !logRef.current) return;
+    logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [history]);
 
   const executeCommand = (cmdText) => {
     const trimmed = cmdText.trim().toLowerCase();
     if (!trimmed) return;
 
+    hasRunCommand.current = true;
     cyberAudio.playSoftClick?.();
     unlockAchievement('curious');
 
@@ -221,6 +226,7 @@ export default function Terminal() {
 
           {/* Terminal Log Output Body */}
           <div
+            ref={logRef}
             className="p-4 sm:p-6 min-h-[300px] max-h-[420px] overflow-y-auto font-mono text-xs sm:text-sm text-[#cbd5e1] space-y-1.5 bg-[#070A12]/95 select-text"
             onClick={() => inputRef.current?.focus()}
           >
@@ -238,7 +244,6 @@ export default function Terminal() {
                 )}
               </div>
             ))}
-            <div ref={bottomRef} />
           </div>
 
           {/* Interactive Input Prompt Bar */}

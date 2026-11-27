@@ -122,6 +122,17 @@ const engineeringFocus = [
   'Razorpay payments & verified webhooks',
 ];
 
+const engineeringStack = [
+  'React.js',
+  'Node.js',
+  'Express.js',
+  'MongoDB',
+  'TypeScript',
+  'Redis',
+  'Socket.IO',
+  'JWT / RBAC',
+];
+
 export default function About() {
   const { t } = useLanguage();
 
@@ -224,20 +235,38 @@ export default function About() {
                   </p>
                 </div>
 
-                <div className="mt-auto pt-5 border-t border-white/10">
-                  <div className="text-[11px] font-mono text-[#9AA4BC] uppercase tracking-wider mb-3">
-                    Engineering focus
+                <div className="pt-5 border-t border-white/10 space-y-4">
+                  <div>
+                    <div className="text-[11px] font-mono text-[#9AA4BC] uppercase tracking-wider mb-3">
+                      Engineering focus
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {engineeringFocus.map((item) => (
+                        <div
+                          key={item}
+                          className="flex items-start gap-2 text-xs text-[#F4F6FB]/90 font-sans leading-snug"
+                        >
+                          <FiCheck className="text-[#D4AF37] text-xs shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {engineeringFocus.map((item) => (
-                      <div
-                        key={item}
-                        className="flex items-start gap-2 text-xs text-[#F4F6FB]/90 font-sans leading-snug"
-                      >
-                        <FiCheck className="text-[#D4AF37] text-xs shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
+
+                  <div className="pt-4 border-t border-white/5">
+                    <div className="text-[11px] font-mono text-[#9AA4BC] uppercase tracking-wider mb-2.5">
+                      Engineering stack
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {engineeringStack.map((item) => (
+                        <span
+                          key={item}
+                          className="px-2.5 py-1 rounded-full bg-[#070A12] border border-white/5 text-[11px] font-mono text-[#F4F6FB]/85"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </GlassCard>
@@ -246,7 +275,7 @@ export default function About() {
         </div>
 
         {/* Employment history */}
-        <div className="mt-20 space-y-8 text-start" id="experience">
+        <section className="mt-20 space-y-8 text-start scroll-mt-28" id="experience">
           <Reveal>
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#0E1320] border border-[#D4AF37]/25 text-[#D4AF37] font-mono text-xs uppercase tracking-widest rounded-full">
@@ -290,7 +319,7 @@ export default function About() {
               </Reveal>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Client projects — deliveries, not employers */}
         <div className="mt-20 space-y-6 text-start">

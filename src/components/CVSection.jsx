@@ -132,30 +132,14 @@ export default function CVSection() {
                   <span className="text-[11px] text-[#10B981]">READY FOR DOWNLOAD</span>
                 </div>
 
-                {/* PDF Object Frame with Mobile Fallback */}
+                {/* Live PDF preview on desktop, compact download card on mobile */}
                 <div className="relative w-full h-[420px] sm:h-[500px] rounded-2xl overflow-hidden bg-[#070A12] border border-white/10">
-                  <object
-                    data={`${cvPath}#toolbar=0&navpanes=0`}
-                    type="application/pdf"
+                  <iframe
+                    src={`${cvPath}#view=FitH`}
                     title="Shamseer PC CV PDF preview"
                     aria-label="Shamseer PC CV PDF preview"
-                    className="w-full h-full hidden sm:block"
-                  >
-                    <div className="flex flex-col items-center justify-center h-full p-6 text-center space-y-4">
-                      <FiFileText size={40} className="text-[#D4AF37]" />
-                      <p className="text-sm text-[#9AA4BC]">
-                        PDF preview is best viewed on desktop or downloaded directly.
-                      </p>
-                      <a
-                        href={cvPath}
-                        download="Shamseer_PC_Resume.pdf"
-                        onClick={handleDownload}
-                        className="btn-cyber-primary text-xs"
-                      >
-                        Download PDF Resume
-                      </a>
-                    </div>
-                  </object>
+                    className="hidden sm:block w-full h-full border-0"
+                  />
 
                   {/* Graceful Mobile Preview Card */}
                   <div className="flex sm:hidden flex-col items-center justify-center h-full p-6 text-center space-y-4">

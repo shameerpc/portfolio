@@ -81,7 +81,7 @@ const projects = [
       'Reusable UI primitives',
     ],
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query'],
-    images: ['/images/webdev/valufm2.png', '/images/webdev/valuefm2.png'],
+    images: ['/images/webdev/crm-dashboard-preview.svg'],
   },
   {
     id: 'moestay',
@@ -166,10 +166,12 @@ function ProjectCarousel({ images, title, onInteract }) {
           transition={{ duration: 0.25 }}
           className="w-full h-full block"
         >
-          <source
-            srcSet={images[current].replace(/\.(png|jpg|jpeg)$/, '.webp')}
-            type="image/webp"
-          />
+          {/\.(png|jpg|jpeg)$/.test(images[current]) && (
+            <source
+              srcSet={images[current].replace(/\.(png|jpg|jpeg)$/, '.webp')}
+              type="image/webp"
+            />
+          )}
           <img
             src={images[current]}
             alt={`${title} screenshot ${current + 1}`}

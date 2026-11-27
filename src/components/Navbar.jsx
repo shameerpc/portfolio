@@ -137,7 +137,7 @@ export default function Navbar() {
             : 'bg-transparent py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 xl:gap-3">
           <a
             href="#hero"
             onClick={() => cyberAudio.playSoftClick()}
@@ -147,7 +147,7 @@ export default function Navbar() {
               <span className="text-[#D4AF37] font-orbitron font-black text-sm tracking-wider">SP</span>
               <span className="absolute -top-1 -end-1 w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
             </div>
-            <div className="hidden sm:flex flex-col">
+            <div className="hidden xl:flex flex-col">
               <span className="font-heading font-bold text-sm tracking-wide text-[#F4F6FB] group-hover:text-[#F5E6A8] transition-colors">
                 Shamseer PC
               </span>
@@ -159,7 +159,7 @@ export default function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#0E1320]/70 border border-white/10 px-2 py-1.5 rounded-full backdrop-blur-md"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#0E1320]/70 border border-white/10 px-1.5 xl:px-2 py-1 xl:py-1.5 rounded-full backdrop-blur-md"
           >
             {navLinks.map((link) => (
               <a
@@ -168,7 +168,7 @@ export default function Navbar() {
                 onMouseEnter={() => cyberAudio.playHover?.()}
                 onClick={() => cyberAudio.playSoftClick?.()}
                 aria-current={activeSection === link.id ? 'page' : undefined}
-                className={`whitespace-nowrap text-xs font-heading font-medium tracking-wide px-2.5 xl:px-3 py-1.5 rounded-full transition-all duration-200 ${
+                className={`whitespace-nowrap shrink-0 text-[10px] xl:text-xs font-heading font-medium tracking-wide px-1.5 xl:px-2.5 py-1 xl:py-1.5 rounded-full transition-all duration-200 ${
                   activeSection === link.id
                     ? 'text-[#070A12] bg-[#D4AF37] font-bold shadow-[0_2px_10px_rgba(212,175,55,0.3)]'
                     : 'text-[#9AA4BC] hover:text-[#F4F6FB] hover:bg-white/5'
@@ -179,7 +179,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center justify-end gap-2 shrink-0">
+          <div className="hidden md:flex items-center justify-end gap-1.5 xl:gap-2 shrink-0">
             {/* Single-line audience switcher */}
             <div
               role="group"
@@ -190,7 +190,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => handleModeChange('engineer')}
                 aria-pressed={isEngineer}
-                className={`whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-heading font-semibold transition-all ${
+                className={`whitespace-nowrap shrink-0 px-1.5 xl:px-2.5 py-1 rounded-full text-[10px] xl:text-[11px] font-heading font-semibold transition-all ${
                   isEngineer
                     ? 'bg-[#22D3EE] text-[#070A12] shadow-[0_0_12px_rgba(34,211,238,0.25)]'
                     : 'text-[#9AA4BC] hover:text-white'
@@ -202,7 +202,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => handleModeChange('freelance')}
                 aria-pressed={!isEngineer}
-                className={`whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-heading font-semibold transition-all ${
+                className={`whitespace-nowrap shrink-0 px-1.5 xl:px-2.5 py-1 rounded-full text-[10px] xl:text-[11px] font-heading font-semibold transition-all ${
                   !isEngineer
                     ? 'bg-[#D4AF37] text-[#070A12] shadow-[0_0_12px_rgba(212,175,55,0.25)]'
                     : 'text-[#9AA4BC] hover:text-white'
@@ -217,7 +217,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('github_click', { profile: 'Shamseer PC' })}
-              className="p-2 rounded-full bg-[#0E1320] border border-white/10 text-[#9AA4BC] hover:text-white hover:border-[#D4AF37]/50 transition-all"
+              className="hidden xl:inline-flex p-2 rounded-full bg-[#0E1320] border border-white/10 text-[#9AA4BC] hover:text-white hover:border-[#D4AF37]/50 transition-all"
               aria-label="GitHub profile"
             >
               <FiGithub size={15} />
@@ -225,7 +225,7 @@ export default function Navbar() {
 
             <button
               onClick={handleAudioToggle}
-              className={`p-2 rounded-full border text-xs transition-all cursor-pointer ${
+              className={`hidden xl:inline-flex p-2 rounded-full border text-xs transition-all cursor-pointer ${
                 !audioMuted
                   ? 'border-[#D4AF37]/50 bg-[#D4AF37]/10 text-[#D4AF37]'
                   : 'border-white/10 bg-[#0E1320] text-[#9AA4BC] hover:text-[#F4F6FB]'
@@ -252,7 +252,7 @@ export default function Navbar() {
               href={CV_PATH}
               download="Shamseer_PC_Resume.pdf"
               onClick={handleCvDownload}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#F5E6A8] via-[#D4AF37] to-[#C59B27] text-[#070A12] font-heading font-bold text-xs shadow-[0_4px_18px_rgba(212,175,55,0.25)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.4)] transition-all"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 xl:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#F5E6A8] via-[#D4AF37] to-[#C59B27] text-[#070A12] font-heading font-bold text-xs shadow-[0_4px_18px_rgba(212,175,55,0.25)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.4)] transition-all"
             >
               <FiDownload size={13} />
               <span>CV</span>
