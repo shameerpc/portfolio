@@ -33,12 +33,13 @@ Copy `.env.example` to `.env`:
 ```bash
 cp .env.example .env
 ```
-Configure your contact form submission endpoint:
+Configure your contact form submission endpoint and GA4 Measurement ID:
 ```env
 VITE_CONTACT_FORM_ENDPOINT=https://formspree.io/f/your_form_id
-# Optional Google Analytics 4 Measurement ID
-# VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 ```
+Replace `G-XXXXXXXXXX` with your real GA4 ID. GA4 loads once and sends exactly one
+`page_view` per document load (the automatic hit is disabled, so nothing is double-counted).
 
 ### 4. Running Locally
 ```bash
@@ -63,8 +64,8 @@ npm run preview
 ## 🛠️ How to Update Assets & Data
 
 ### 1. How to Update Your CV Resume
-1. Place your new PDF file in `public/cv/Shamseer-PC-CV.pdf`.
-2. The navbar, hero, CV section, and terminal download commands will immediately serve the updated PDF.
+1. Replace the PDF at `public/cv/Shamseer_PC_Resume.pdf` with your latest resume.
+2. The navbar, hero, CV section, and terminal download commands all serve this same file, so no link edits are needed.
 
 ### 2. How to Update Your Profile Photo
 1. Save your portrait image as `public/images/about/shamseer-photo.jpg`.

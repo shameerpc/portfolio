@@ -8,6 +8,9 @@ const dictionaries = { en, ar };
 export function LanguageProvider({ children }) {
   const [lang, setLangState] = useState(() => {
     if (typeof window !== 'undefined') {
+      // SEO: honour the ?lang= variant linked from canonical/hreflang tags.
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      if (urlLang === 'en' || urlLang === 'ar') return urlLang;
       const stored = localStorage.getItem('spc_lang');
       if (stored === 'en' || stored === 'ar') return stored;
       if (navigator.language && navigator.language.startsWith('ar')) {
@@ -35,6 +38,16 @@ export function LanguageProvider({ children }) {
       localStorage.setItem('spc_lang', lang);
       document.documentElement.lang = lang;
       document.documentElement.dir = dir;
+
+      // Keep the address bar in sync with the active language variant.
+      const url = new URL(window.location.href);
+      const currentLang = url.searchParams.get('lang');
+      if (lang !== 'en' || currentLang) {
+        if (currentLang !== lang) {
+          url.searchParams.set('lang', lang);
+          window.history.replaceState(window.history.state, '', url);
+        }
+      }
       if (dir === 'rtl') {
         document.documentElement.classList.add('rtl-mode');
         document.body.classList.add('font-cairo');

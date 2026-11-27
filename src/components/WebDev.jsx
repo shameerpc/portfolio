@@ -71,6 +71,26 @@ const projects = [
     stack: ['React.js', 'Node.js', 'Express', 'MongoDB', 'JWT Auth'],
     images: ['/images/webdev/mythoughts.png', '/images/webdev/mythoughtshub2.png'],
   },
+  {
+    id: 'ecommerce-whatsapp-inquiry',
+    title: 'E-commerce WhatsApp Inquiry Platform',
+    category: 'E-commerce',
+    filterTag: 'Web apps',
+    region: '🌍 International',
+    live: 'https://urban-vault-five.vercel.app/',
+    repoType: 'private',
+    repoLabel: 'Private Project',
+    ndaText: 'Private Project (Source not published)',
+    problem: 'Shoppers needed a quicker way to ask about products than abandoning a catalogue for a separate contact form.',
+    solution: 'Built a product listing with add-to-cart functionality and direct WhatsApp inquiries that carry product context into the chat.',
+    result: 'Customers can browse items, build a cart, and open a ready-to-send WhatsApp inquiry in a single tap.',
+    stack: ['React.js', 'Tailwind CSS', 'Cart State', 'WhatsApp Deep Links'],
+    images: [
+      '/images/webdev/AdobeExpressPhotos_2d03b32c0f7344a2a8ba7c7d1ede762d_CopyEdited.png',
+      '/images/webdev/AdobeExpressPhotos_7ea2fbea11ec4c329524bb5d2006d956_CopyEdited.png',
+      '/images/webdev/AdobeExpressPhotos_ae29b7161c4b48a6b5a722bde00a85a8_CopyEdited.png',
+    ],
+  },
 ];
 
 const filterOptions = ['All', 'Qatar', 'Web apps'];
@@ -338,7 +358,7 @@ export default function WebDev() {
                             title={p.ndaText}
                           >
                             <FiLock size={12} className="text-[#D4AF37] shrink-0" />
-                            <span>Enterprise (Private Repo / NDA)</span>
+                            <span>{p.repoLabel || 'Enterprise (Private Repo / NDA)'}</span>
                           </div>
                         )}
                       </div>

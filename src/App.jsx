@@ -1,4 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
+import { initAnalytics, trackPageView } from './utils/analytics';
 import { LanguageProvider } from './i18n';
 import { GameProvider, useGame } from './context';
 import Navbar from './components/Navbar';
@@ -47,10 +48,16 @@ function AppContent() {
 
       // If user enters with a lingering hash (e.g. #webdev from a previous session), reset to top
       if (window.location.hash) {
-        window.history.replaceState(null, '', window.location.pathname);
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
         window.scrollTo(0, 0);
       }
     }
+  }, []);
+
+  // GA4: load once and send exactly one page view per document load
+  useEffect(() => {
+    initAnalytics();
+    trackPageView();
   }, []);
 
   // When intro gate completes or is skipped, ensure viewport starts cleanly at the top of the Home section

@@ -6,11 +6,11 @@ import { trackEvent } from '../utils/analytics';
 import { cyberAudio } from '../utils/cyberAudio';
 
 export default function CVSection() {
-  const cvPath = '/cv/Shamseer-PC-CV.pdf';
+  const cvPath = '/cv/Shamseer_PC_Resume.pdf';
 
   const handleDownload = () => {
     cyberAudio.playCoin();
-    trackEvent('cv_download', { file: 'Shamseer-PC-CV.pdf', source: 'cv_section' });
+    trackEvent('cv_download', { file: 'Shamseer_PC_Resume.pdf', source: 'cv_section' });
   };
 
   return (
@@ -93,7 +93,7 @@ export default function CVSection() {
                 <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
                   <a
                     href={cvPath}
-                    download="Shamseer-PC-CV.pdf"
+                    download="Shamseer_PC_Resume.pdf"
                     onClick={handleDownload}
                     className="flex-1 py-3 px-4 rounded-full bg-gradient-to-r from-[#F5E6A8] via-[#D4AF37] to-[#C59B27] text-[#070A12] font-heading font-bold text-xs tracking-wide shadow-md flex items-center justify-center gap-2 hover:shadow-lg transition-all"
                   >
@@ -107,7 +107,7 @@ export default function CVSection() {
                     rel="noopener noreferrer"
                     onClick={() => {
                       cyberAudio.playSoftClick();
-                      trackEvent('cv_view', { file: 'Shamseer-PC-CV.pdf' });
+                      trackEvent('cv_view', { file: 'Shamseer_PC_Resume.pdf' });
                     }}
                     className="p-3 rounded-full bg-[#141A2B] text-white hover:text-[#D4AF37] border border-white/10 hover:border-[#D4AF37] transition-colors"
                     title="Open CV in new tab"
@@ -127,7 +127,7 @@ export default function CVSection() {
                 <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3 text-xs font-mono text-[#9AA4BC]">
                   <span className="flex items-center gap-1.5 text-white">
                     <FiAward className="text-[#D4AF37]" />
-                    <span>DOCUMENT PREVIEW // Shamseer-PC-CV.pdf</span>
+                    <span>DOCUMENT PREVIEW // Shamseer_PC_Resume.pdf</span>
                   </span>
                   <span className="text-[11px] text-[#10B981]">READY FOR DOWNLOAD</span>
                 </div>
@@ -137,6 +137,8 @@ export default function CVSection() {
                   <object
                     data={`${cvPath}#toolbar=0&navpanes=0`}
                     type="application/pdf"
+                    title="Shamseer PC CV PDF preview"
+                    aria-label="Shamseer PC CV PDF preview"
                     className="w-full h-full hidden sm:block"
                   >
                     <div className="flex flex-col items-center justify-center h-full p-6 text-center space-y-4">
@@ -146,7 +148,7 @@ export default function CVSection() {
                       </p>
                       <a
                         href={cvPath}
-                        download="Shamseer-PC-CV.pdf"
+                        download="Shamseer_PC_Resume.pdf"
                         onClick={handleDownload}
                         className="btn-cyber-primary text-xs"
                       >
@@ -171,7 +173,7 @@ export default function CVSection() {
                     <div className="flex flex-col w-full gap-2 pt-2">
                       <a
                         href={cvPath}
-                        download="Shamseer-PC-CV.pdf"
+                        download="Shamseer_PC_Resume.pdf"
                         onClick={handleDownload}
                         className="w-full py-2.5 rounded-full bg-[#D4AF37] text-[#070A12] font-heading font-bold text-xs text-center"
                       >
@@ -191,7 +193,7 @@ export default function CVSection() {
 
                 <div className="pt-3 flex items-center justify-between text-[11px] font-mono text-[#9AA4BC]">
                   <span>FORMAT: PDF · PRINT & ATS OPTIMIZED</span>
-                  <span>FILE SIZE: ~104 KB</span>
+                  <span>FILE SIZE: ~7 KB</span>
                 </div>
               </GlassCard>
             </Reveal>

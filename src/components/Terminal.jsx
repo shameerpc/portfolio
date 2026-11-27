@@ -36,6 +36,8 @@ const COMMANDS = {
     '   - Property management & analytics booking engine with Redux Toolkit',
     '4. MYTHOUGHTSHUB (https://mythoughtshub.eu.cc/)',
     '   - Editorial publishing platform with authenticated author workflows',
+    '5. E-COMMERCE WHATSAPP INQUIRY (https://urban-vault-five.vercel.app/)',
+    '   - Product listings, add-to-cart and direct WhatsApp inquiries',
   ],
   skills: [
     '[CORE STACK]  : React 19, Next.js, Node.js, Express, MongoDB, Redis, REST APIs, Tailwind CSS',
@@ -45,7 +47,7 @@ const COMMANDS = {
     'Competency    : Enterprise-grade architecture, scalable clean code, GCC deployment.',
   ],
   cv: [
-    'Downloading official CV: /cv/Shamseer-PC-CV.pdf ...',
+    'Downloading official CV: /cv/Shamseer_PC_Resume.pdf ...',
     'File dispatched. Check your downloads folder or browser downloads manager.',
   ],
   hire: [
@@ -103,8 +105,8 @@ export default function Terminal() {
     if (trimmed === 'cv') {
       unlockAchievement('recruiter');
       const link = document.createElement('a');
-      link.href = '/cv/Shamseer-PC-CV.pdf';
-      link.download = 'Shamseer-PC-CV.pdf';
+      link.href = '/cv/Shamseer_PC_Resume.pdf';
+      link.download = 'Shamseer_PC_Resume.pdf';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

@@ -140,8 +140,8 @@ export default function Hero() {
 
               <Button
                 as="a"
-                href="/cv/Shamseer-PC-CV.pdf"
-                download="Shamseer-PC-CV.pdf"
+                href="/cv/Shamseer_PC_Resume.pdf"
+                download="Shamseer_PC_Resume.pdf"
                 variant="glass"
                 size="md"
                 onClick={() => {

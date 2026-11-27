@@ -343,8 +343,8 @@ export default function Navbar() {
 
             {/* Gold Download CV Button */}
             <a
-              href="/cv/Shamseer-PC-CV.pdf"
-              download="Shamseer-PC-CV.pdf"
+              href="/cv/Shamseer_PC_Resume.pdf"
+              download="Shamseer_PC_Resume.pdf"
               onClick={handleCvDownload}
               className="relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#F5E6A8] via-[#D4AF37] to-[#C59B27] text-[#070A12] font-heading font-bold text-xs shadow-[0_4px_18px_rgba(212,175,55,0.25)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.4)] transition-all overflow-hidden"
             >
@@ -445,8 +445,8 @@ export default function Navbar() {
 
             {/* Mobile CV Button */}
             <a
-              href="/cv/Shamseer-PC-CV.pdf"
-              download="Shamseer-PC-CV.pdf"
+              href="/cv/Shamseer_PC_Resume.pdf"
+              download="Shamseer_PC_Resume.pdf"
               onClick={() => {
                 handleCvDownload();
                 setMobileOpen(false);
