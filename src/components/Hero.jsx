@@ -67,9 +67,9 @@ export default function Hero() {
 
   return (
     <section
-      id="hero"
+      id="home"
       onMouseMove={handleMouseMove}
-      className="relative min-h-[92vh] pt-32 pb-20 flex items-center justify-center overflow-hidden bg-[#070A12]"
+      className="relative min-h-[92vh] pt-32 pb-20 flex items-center justify-center overflow-hidden bg-[#070A12] scroll-mt-28"
     >
       <div className="absolute top-1/4 start-1/4 w-[500px] h-[500px] bg-[#D4AF37]/5 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-1/4 end-1/4 w-[450px] h-[450px] bg-[#22D3EE]/5 rounded-full blur-[150px] pointer-events-none" />
@@ -109,7 +109,7 @@ export default function Hero() {
               <MagneticButton className="shrink-0">
                 <Button
                   as="a"
-                  href="#webdev"
+                  href="#projects"
                   variant="primary"
                   size="md"
                   className="shrink-0 lg:gap-1 lg:px-2.5 lg:py-1.5 lg:text-[10px] xl:gap-2 xl:px-3.5 xl:py-2 xl:text-xs"

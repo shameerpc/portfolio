@@ -1,4 +1,13 @@
-import { FiDownload, FiExternalLink, FiFileText, FiAward } from 'react-icons/fi';
+import {
+  FiAward,
+  FiBriefcase,
+  FiClock,
+  FiDownload,
+  FiExternalLink,
+  FiBookOpen,
+  FiFileText,
+  FiLayers,
+} from 'react-icons/fi';
 import { SectionTitle } from './ui/SectionTitle';
 import { GlassCard } from './ui/GlassCard';
 import { Reveal } from './ui/Reveal';
@@ -11,6 +20,11 @@ export default function CVSection() {
   const handleDownload = () => {
     cyberAudio.playCoin();
     trackEvent('cv_download', { file: 'Shamseer_PC_Resume.pdf', source: 'cv_section' });
+  };
+
+  const handleOpen = () => {
+    cyberAudio.playSoftClick();
+    trackEvent('cv_view', { file: 'Shamseer_PC_Resume.pdf', source: 'cv_section' });
   };
 
   return (
@@ -120,11 +134,11 @@ export default function CVSection() {
             </Reveal>
           </div>
 
-          {/* Right Column: Live Embedded PDF Viewer (7 cols) */}
+          {/* Right Column: Resume summary card — no browser-dependent PDF embed */}
           <div className="lg:col-span-7">
             <Reveal delay={0.2}>
-              <GlassCard className="p-4 sm:p-5 h-full flex flex-col justify-between" glow="gold">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3 text-xs font-mono text-[#9AA4BC]">
+              <GlassCard className="p-4 sm:p-5 h-full flex flex-col" glow="gold">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-xs font-mono text-[#9AA4BC]">
                   <span className="flex items-center gap-1.5 text-white">
                     <FiAward className="text-[#D4AF37]" />
                     <span>DOCUMENT PREVIEW // Shamseer_PC_Resume.pdf</span>
@@ -132,51 +146,87 @@ export default function CVSection() {
                   <span className="text-[11px] text-[#10B981]">READY FOR DOWNLOAD</span>
                 </div>
 
-                {/* Live PDF preview on desktop, compact download card on mobile */}
-                <div className="relative w-full h-[420px] sm:h-[500px] rounded-2xl overflow-hidden bg-[#070A12] border border-white/10">
-                  <iframe
-                    src={`${cvPath}#view=FitH`}
-                    title="Shamseer PC CV PDF preview"
-                    aria-label="Shamseer PC CV PDF preview"
-                    className="hidden sm:block w-full h-full border-0"
-                  />
-
-                  {/* Graceful Mobile Preview Card */}
-                  <div className="flex sm:hidden flex-col items-center justify-center h-full p-6 text-center space-y-4">
-                    <div className="w-16 h-16 rounded-2xl bg-[#0E1320] border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] text-2xl">
-                      <FiFileText />
-                    </div>
-                    <div>
-                      <h4 className="font-heading font-bold text-white text-base">
-                        Shamseer PC — Resume (PDF)
-                      </h4>
-                      <p className="text-xs text-[#9AA4BC] mt-1 max-w-xs">
-                        Software Developer | MERN Stack
-                      </p>
-                    </div>
-                    <div className="flex flex-col w-full gap-2 pt-2">
-                      <a
-                        href={cvPath}
-                        download="Shamseer_PC_Resume.pdf"
-                        onClick={handleDownload}
-                        className="w-full py-2.5 rounded-full bg-[#D4AF37] text-[#070A12] font-heading font-bold text-xs text-center"
-                      >
-                        Download PDF
-                      </a>
-                      <a
-                        href={cvPath}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full py-2.5 rounded-full bg-[#141A2B] text-white border border-white/10 text-xs text-center"
-                      >
-                        Open in New Tab
-                      </a>
-                    </div>
+                <div className="flex-1 rounded-2xl border border-[#D4AF37]/20 bg-gradient-to-br from-[#0E1320] to-[#070A12] p-5 sm:p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <FiFileText className="text-[#D4AF37]" size={18} aria-hidden="true" />
+                    <h4 className="font-heading font-bold text-white">Resume Summary</h4>
                   </div>
+
+                  <dl className="space-y-3.5 text-xs sm:text-sm font-sans">
+                    <div className="flex gap-3">
+                      <FiBriefcase className="mt-0.5 shrink-0 text-[#D4AF37]" size={16} aria-hidden="true" />
+                      <div>
+                        <dt className="text-[10px] font-mono uppercase tracking-wider text-[#9AA4BC]">Role</dt>
+                        <dd className="text-[#F4F6FB] font-medium">Software Developer | MERN Stack</dd>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <FiClock className="mt-0.5 shrink-0 text-[#D4AF37]" size={16} aria-hidden="true" />
+                      <div>
+                        <dt className="text-[10px] font-mono uppercase tracking-wider text-[#9AA4BC]">Experience</dt>
+                        <dd className="text-[#F4F6FB] font-medium">
+                          2+ years · Production web platforms for India, Qatar &amp; Dubai
+                        </dd>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <FiLayers className="mt-0.5 shrink-0 text-[#D4AF37]" size={16} aria-hidden="true" />
+                      <div>
+                        <dt className="text-[10px] font-mono uppercase tracking-wider text-[#9AA4BC]">Key Stack</dt>
+                        <dd className="text-[#F4F6FB] font-medium leading-relaxed">
+                          React.js · Node.js · Express.js · MongoDB · TypeScript · Redis
+                        </dd>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <FiBookOpen className="mt-0.5 shrink-0 text-[#D4AF37]" size={16} aria-hidden="true" />
+                      <div>
+                        <dt className="text-[10px] font-mono uppercase tracking-wider text-[#9AA4BC]">Education</dt>
+                        <dd className="text-[#F4F6FB] font-medium">
+                          Bachelor of Computer Applications (BCA) · Computer Science
+                        </dd>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <FiClock className="mt-0.5 shrink-0 text-[#10B981]" size={16} aria-hidden="true" />
+                      <div>
+                        <dt className="text-[10px] font-mono uppercase tracking-wider text-[#9AA4BC]">Availability</dt>
+                        <dd className="text-[#F4F6FB] font-medium leading-relaxed">
+                          Immediate joiner · Bengaluru / Kerala, GCC (Dubai / Qatar) &amp; Remote
+                        </dd>
+                      </div>
+                    </div>
+                  </dl>
+                </div>
+
+                <div className="pt-4 flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={cvPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleOpen}
+                    className="flex-1 py-3 px-4 rounded-full bg-[#141A2B] text-white border border-white/10 hover:border-[#D4AF37]/60 hover:text-[#F5E6A8] font-heading font-bold text-xs tracking-wide flex items-center justify-center gap-2 transition-all"
+                  >
+                    <FiExternalLink size={14} />
+                    <span>Open PDF in New Tab</span>
+                  </a>
+                  <a
+                    href={cvPath}
+                    download="Shamseer_PC_Resume.pdf"
+                    onClick={handleDownload}
+                    className="flex-1 py-3 px-4 rounded-full bg-gradient-to-r from-[#F5E6A8] via-[#D4AF37] to-[#C59B27] text-[#070A12] font-heading font-bold text-xs tracking-wide flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <FiDownload size={14} />
+                    <span>Download Resume (PDF)</span>
+                  </a>
                 </div>
 
                 <div className="pt-3 flex items-center justify-between text-[11px] font-mono text-[#9AA4BC]">
-                  <span>FORMAT: PDF · PRINT & ATS OPTIMIZED</span>
+                  <span>FORMAT: PDF · PRINT &amp; ATS OPTIMIZED</span>
                   <span>FILE SIZE: ~7 KB</span>
                 </div>
               </GlassCard>

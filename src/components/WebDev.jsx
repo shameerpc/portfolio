@@ -278,7 +278,7 @@ export default function WebDev() {
   }, [activeProject, closeArchitecture]);
 
   return (
-    <section className="relative py-28 bg-[#070A12] border-t border-white/5 overflow-hidden" id="webdev">
+    <section className="relative py-28 bg-[#070A12] border-t border-white/5 overflow-hidden scroll-mt-28" id="projects">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionTitle

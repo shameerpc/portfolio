@@ -8,12 +8,12 @@ import { usePortfolioMode } from '../context';
 import { trackEvent } from '../utils/analytics';
 import { CV_PATH, GITHUB_URL, whatsappUrl } from '../utils/siteConfig';
 
-// Stable target list for the single scroll-spy observer.
+// Rendered section IDs used by both the nav links and the scroll-spy.
 const SECTION_IDS = [
-  'hero',
+  'home',
   'about',
   'experience',
-  'webdev',
+  'projects',
   'services',
   'creative',
   'skills',
@@ -26,23 +26,23 @@ export default function Navbar() {
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState('home');
   const [audioMuted, setAudioMuted] = useState(cyberAudio.isMuted());
 
   const navLinks = isEngineer
     ? [
-        { label: 'Home', href: '#hero', id: 'hero' },
+        { label: 'Home', href: '#home', id: 'home' },
         { label: 'About', href: '#about', id: 'about' },
         { label: 'Experience', href: '#experience', id: 'experience' },
-        { label: 'Projects', href: '#webdev', id: 'webdev' },
+        { label: 'Projects', href: '#projects', id: 'projects' },
         { label: 'Skills', href: '#skills', id: 'skills' },
         { label: 'Contact', href: '#contact', id: 'contact' },
       ]
     : [
-        { label: 'Home', href: '#hero', id: 'hero' },
+        { label: 'Home', href: '#home', id: 'home' },
         { label: 'About', href: '#about', id: 'about' },
         { label: 'Experience', href: '#experience', id: 'experience' },
-        { label: 'Projects', href: '#webdev', id: 'webdev' },
+        { label: 'Projects', href: '#projects', id: 'projects' },
         { label: 'Services', href: '#services', id: 'services' },
         { label: 'Creative', href: '#creative', id: 'creative' },
         { label: 'Skills', href: '#skills', id: 'skills' },
@@ -62,49 +62,38 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Single scroll-spy observer: the section crossing the upper reading band wins.
+  // Scroll-spy based on each section's position relative to the fixed header.
   useEffect(() => {
-    const visible = new Map();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) visible.set(entry.target.id, entry);
-          else visible.delete(entry.target.id);
-        });
-        if (visible.size) {
-          // Prefer the nearest/deepest section over a wrapping parent such as
-          // #about containing #experience: the entry closest to the reading
-          // band has the greatest top value.
-          const topmost = [...visible.values()].sort(
-            (a, b) => b.boundingClientRect.top - a.boundingClientRect.top
-          )[0];
-          setActiveSection(topmost.target.id);
-        }
-      },
-      { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
-    );
+    let frame = null;
+    const HEADER_OFFSET = 120;
 
-    // Below-the-fold sections are lazy-loaded, so keep watching for them.
-    const observed = new Set();
-    const observeSections = () => {
+    const updateActiveSection = () => {
+      frame = null;
+      let current = SECTION_IDS[0];
+
       SECTION_IDS.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && !observed.has(id)) {
-          observed.add(id);
-          observer.observe(el);
-        }
+        const section = document.getElementById(id);
+        if (!section) return;
+        if (section.getBoundingClientRect().top <= HEADER_OFFSET) current = id;
       });
-    };
-    observeSections();
 
-    const mutationObserver = new MutationObserver(observeSections);
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
+      setActiveSection((previous) => (previous === current ? previous : current));
+    };
+
+    const onScroll = () => {
+      if (frame === null) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
 
     return () => {
-      mutationObserver.disconnect();
-      observer.disconnect();
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [isEngineer]);
 
   const handleAudioToggle = () => {
     const isNowMuted = cyberAudio.toggleMute();
@@ -137,15 +126,14 @@ export default function Navbar() {
             : 'bg-transparent py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 xl:gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 flex items-center justify-between gap-1.5 xl:gap-2">
           <a
-            href="#hero"
+            href="#home"
             onClick={() => cyberAudio.playSoftClick()}
-            className="flex items-center gap-3 group focus:outline-none shrink-0"
+            className="flex items-center gap-2 xl:gap-3 group focus:outline-none shrink-0"
           >
             <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-[#0E1320] border border-[#D4AF37]/30 shadow-[0_0_15px_rgba(212,175,55,0.15)] group-hover:border-[#D4AF37] transition-all duration-200">
               <span className="text-[#D4AF37] font-orbitron font-black text-sm tracking-wider">SP</span>
-              <span className="absolute -top-1 -end-1 w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
             </div>
             <div className="hidden xl:flex flex-col">
               <span className="font-heading font-bold text-sm tracking-wide text-[#F4F6FB] group-hover:text-[#F5E6A8] transition-colors">
@@ -159,7 +147,7 @@ export default function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#0E1320]/70 border border-white/10 px-1.5 xl:px-2 py-1 xl:py-1.5 rounded-full backdrop-blur-md"
+            className="hidden lg:flex items-center gap-0 xl:gap-0.5 bg-[#0E1320]/70 border border-white/10 px-1 xl:px-1.5 py-1 rounded-full backdrop-blur-md"
           >
             {navLinks.map((link) => (
               <a
@@ -168,7 +156,7 @@ export default function Navbar() {
                 onMouseEnter={() => cyberAudio.playHover?.()}
                 onClick={() => cyberAudio.playSoftClick?.()}
                 aria-current={activeSection === link.id ? 'page' : undefined}
-                className={`whitespace-nowrap shrink-0 text-[10px] xl:text-xs font-heading font-medium tracking-wide px-1.5 xl:px-2.5 py-1 xl:py-1.5 rounded-full transition-all duration-200 ${
+                className={`whitespace-nowrap shrink-0 text-[10px] xl:text-[11px] font-heading font-medium tracking-wide px-1 xl:px-2 py-1 rounded-full transition-all duration-200 ${
                   activeSection === link.id
                     ? 'text-[#070A12] bg-[#D4AF37] font-bold shadow-[0_2px_10px_rgba(212,175,55,0.3)]'
                     : 'text-[#9AA4BC] hover:text-[#F4F6FB] hover:bg-white/5'
@@ -179,18 +167,18 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center justify-end gap-1.5 xl:gap-2 shrink-0">
+          <div className="hidden md:flex items-center justify-end gap-1 xl:gap-1.5 shrink-0">
             {/* Single-line audience switcher */}
             <div
               role="group"
               aria-label="Portfolio mode"
-              className="flex items-center flex-nowrap gap-0.5 p-0.5 rounded-full bg-[#0E1320] border border-white/10"
+              className="flex items-center flex-nowrap gap-0 p-0.5 rounded-full bg-[#0E1320] border border-white/10"
             >
               <button
                 type="button"
                 onClick={() => handleModeChange('engineer')}
                 aria-pressed={isEngineer}
-                className={`whitespace-nowrap shrink-0 px-1.5 xl:px-2.5 py-1 rounded-full text-[10px] xl:text-[11px] font-heading font-semibold transition-all ${
+                className={`whitespace-nowrap shrink-0 px-1.5 xl:px-2 py-1 rounded-full text-[10px] xl:text-[11px] font-heading font-semibold transition-all ${
                   isEngineer
                     ? 'bg-[#22D3EE] text-[#070A12] shadow-[0_0_12px_rgba(34,211,238,0.25)]'
                     : 'text-[#9AA4BC] hover:text-white'
@@ -202,13 +190,13 @@ export default function Navbar() {
                 type="button"
                 onClick={() => handleModeChange('freelance')}
                 aria-pressed={!isEngineer}
-                className={`whitespace-nowrap shrink-0 px-1.5 xl:px-2.5 py-1 rounded-full text-[10px] xl:text-[11px] font-heading font-semibold transition-all ${
+                className={`whitespace-nowrap shrink-0 px-1.5 xl:px-2 py-1 rounded-full text-[10px] xl:text-[11px] font-heading font-semibold transition-all ${
                   !isEngineer
                     ? 'bg-[#D4AF37] text-[#070A12] shadow-[0_0_12px_rgba(212,175,55,0.25)]'
                     : 'text-[#9AA4BC] hover:text-white'
                 }`}
               >
-                Freelance &amp; Studio
+                Studio
               </button>
             </div>
 
@@ -217,7 +205,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('github_click', { profile: 'Shamseer PC' })}
-              className="hidden xl:inline-flex p-2 rounded-full bg-[#0E1320] border border-white/10 text-[#9AA4BC] hover:text-white hover:border-[#D4AF37]/50 transition-all"
+              className="hidden xl:inline-flex p-1.5 rounded-full bg-[#0E1320] border border-white/10 text-[#9AA4BC] hover:text-white hover:border-[#D4AF37]/50 transition-all"
               aria-label="GitHub profile"
             >
               <FiGithub size={15} />
@@ -225,7 +213,7 @@ export default function Navbar() {
 
             <button
               onClick={handleAudioToggle}
-              className={`hidden xl:inline-flex p-2 rounded-full border text-xs transition-all cursor-pointer ${
+              className={`hidden xl:inline-flex p-1.5 rounded-full border text-xs transition-all cursor-pointer ${
                 !audioMuted
                   ? 'border-[#D4AF37]/50 bg-[#D4AF37]/10 text-[#D4AF37]'
                   : 'border-white/10 bg-[#0E1320] text-[#9AA4BC] hover:text-[#F4F6FB]'
@@ -241,7 +229,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleWhatsAppClick}
-              className="p-2 rounded-full bg-[#10B981]/15 hover:bg-[#10B981] text-[#10B981] hover:text-[#070A12] border border-[#10B981]/40 transition-all duration-200"
+              className="p-1.5 xl:p-2 rounded-full bg-[#10B981]/15 hover:bg-[#10B981] text-[#10B981] hover:text-[#070A12] border border-[#10B981]/40 transition-all duration-200"
               title="Chat on WhatsApp (+91 7012819002)"
               aria-label="Chat on WhatsApp"
             >
@@ -252,7 +240,7 @@ export default function Navbar() {
               href={CV_PATH}
               download="Shamseer_PC_Resume.pdf"
               onClick={handleCvDownload}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 xl:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#F5E6A8] via-[#D4AF37] to-[#C59B27] text-[#070A12] font-heading font-bold text-xs shadow-[0_4px_18px_rgba(212,175,55,0.25)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.4)] transition-all"
+              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-full bg-gradient-to-r from-[#F5E6A8] via-[#D4AF37] to-[#C59B27] text-[#070A12] font-heading font-bold text-[11px] xl:text-xs shadow-[0_4px_18px_rgba(212,175,55,0.25)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.4)] transition-all"
             >
               <FiDownload size={13} />
               <span>CV</span>
@@ -340,7 +328,7 @@ export default function Navbar() {
                       : 'bg-white/5 border-white/10 text-[#94a3b8]'
                   }`}
                 >
-                  Freelance &amp; Studio
+                  Studio
                 </button>
               </div>
             </div>
