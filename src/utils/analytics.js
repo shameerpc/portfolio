@@ -1,9 +1,26 @@
-// Lightweight analytics / event tracking helper (Google Analytics 4)
-// Set VITE_GA_MEASUREMENT_ID in .env with your real G-XXXXXXXXXX ID.
-const MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-XXXXXXXXXX';
+// Analytics helpers. GA4 and Clarity are opt-in: both scripts load only when a
+// valid ID is configured through Vercel environment variables.
+import { CLARITY_ID, GA_MEASUREMENT_ID } from './siteConfig';
+
+function initClarity() {
+  if (typeof window === 'undefined' || !CLARITY_ID || window.__spcClarityInitialized) return;
+  window.__spcClarityInitialized = true;
+  if (document.querySelector(`script[data-spc-clarity="${CLARITY_ID}"]`)) return;
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_ID)}`;
+  script.dataset.spcClarity = CLARITY_ID;
+  document.head.appendChild(script);
+}
 
 export function initAnalytics() {
-  if (typeof window === 'undefined' || window.__spcAnalyticsInitialized) return;
+  if (typeof window === 'undefined') return;
+
+  // Clarity is independent of GA4 configuration.
+  initClarity();
+
+  if (!GA_MEASUREMENT_ID || window.__spcAnalyticsInitialized) return;
   window.__spcAnalyticsInitialized = true;
 
   window.dataLayer = window.dataLayer || [];
@@ -12,13 +29,13 @@ export function initAnalytics() {
   };
   window.gtag('js', new Date());
 
-  // Disable the automatic hit: page views are sent explicitly by trackPageView().
-  window.gtag('config', MEASUREMENT_ID, { send_page_view: false });
+  // Automatic hits are disabled: trackPageView() sends exactly one page_view.
+  window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
 
   if (!document.querySelector('script[data-spc-ga="true"]')) {
     const script = document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
     script.dataset.spcGa = 'true';
     document.head.appendChild(script);
   }
@@ -26,8 +43,8 @@ export function initAnalytics() {
 
 export function trackPageView() {
   // One page view per document load, even under React StrictMode double effects.
-  if (typeof window === 'undefined' || window.__spcPageViewSent) return;
-  if (typeof window.gtag !== 'function') return;
+  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID) return;
+  if (window.__spcPageViewSent || typeof window.gtag !== 'function') return;
   window.__spcPageViewSent = true;
 
   window.gtag('event', 'page_view', {
@@ -43,7 +60,7 @@ export function trackEvent(eventName, payload = {}) {
       window.gtag('event', eventName, payload);
     }
   } catch {
-    // Graceful no-op fallback
+    // Graceful no-op when analytics is unavailable or blocked.
   }
 }
 

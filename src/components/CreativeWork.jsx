@@ -9,79 +9,70 @@ import { cyberAudio } from '../utils/cyberAudio';
 const galleryItems = [
   {
     id: 1,
-    title: 'Neo Dubai 2050 Luxury Travel Campaign',
-    category: 'Dubai Campaigns',
-    client: 'Tourism & Aviation Key Visual Concept',
-    desc: 'High-concept commercial campaign poster pairing futuristic skyline architecture with elegant Arabic typography.',
+    title: 'Dubai 2050 / Future Horizons',
+    category: 'Travel Campaigns',
+    client: 'Self-Initiated Concept',
+    desc: 'Cinematic travel key visual concept pairing a futuristic Dubai skyline with elegant Arabic typography.',
     image: '/images/creative/posters/dubai_neo_2050.jpg',
-    tags: ['Key Visual', 'Arabic Calligraphy', 'Luxury Travel'],
+    tags: ['Key Visual', 'Arabic Calligraphy', 'Concept'],
   },
   {
     id: 2,
-    title: 'Dubai Travel Agency Campaign Series',
-    category: 'Dubai Campaigns',
-    client: 'Al Safar Travel & Tourism Dubai',
-    desc: 'Ad creative series designed to drive holiday booking inquiries across UAE and GCC expatriate communities.',
-    image: '/images/creative/posters/FE536D96-D242-4733-8E9D-540C4C441F94.png',
-    tags: ['Travel Ads', 'Commercial Posters', 'Meta Creative'],
+    title: 'SM Travels Intercity Booking Campaign',
+    category: 'Travel Campaigns',
+    client: 'SM Travels',
+    desc: 'Intercity bus booking poster featuring Calicut routes and contact numbers for SM Travels.',
+    image: '/images/creative/posters/95EFD5C6-AA2E-4AD2-A08B-EFAE7C0DB40C.png',
+    tags: ['Travel Ads', 'Booking Poster', 'Print Creative'],
   },
   {
     id: 3,
-    title: 'Dubai Luxury Salon Brand Campaign',
+    title: 'Nashi Spa Day Salon Offer',
     category: 'Salon & Beauty',
-    client: 'Dubai Elite Beauty Lounge',
-    desc: 'Visual branding and promotional advertising highlighting premium aesthetic treatments in Downtown Dubai.',
-    image: '/images/creative/posters/D3FAF897-3B8D-43B9-BA7D-ACF1F8F9635F.png',
-    tags: ['Salon Branding', 'Cosmetic Glow', 'Social Media'],
+    client: 'Reign Beauty Bar, Dubai',
+    desc: 'Hair-treatment salon offer poster promoting the Nashi Spa Day at Reign Beauty Bar in Dubai.',
+    image: '/images/creative/posters/FE536D96-D242-4733-8E9D-540C4C441F94.png',
+    tags: ['Salon Offers', 'Hair Treatment', 'Promotional Poster'],
   },
   {
     id: 4,
-    title: 'Radiant Aesthetics Paid Ad Creative',
+    title: 'Instant Volume Hair Salon Offer',
     category: 'Salon & Beauty',
-    client: 'Aesthetic Wellness Clinic UAE',
-    desc: 'Conversion-engineered creative layout with clear value proposition tailored for Meta paid ads traffic.',
-    image: '/images/creative/posters/95EFD5C6-AA2E-4AD2-A08B-EFAE7C0DB40C.png',
-    tags: ['Paid Ads', 'Beauty Creative', 'High ROAS'],
+    client: 'Reign Beauty Bar, Dubai',
+    desc: 'Salon offer poster promoting the Instant Volume hair treatment at Reign Beauty Bar in Dubai.',
+    image: '/images/creative/posters/D3FAF897-3B8D-43B9-BA7D-ACF1F8F9635F.png',
+    tags: ['Salon Offers', 'Hair Volume', 'Promotional Poster'],
   },
   {
     id: 5,
-    title: 'Prestige Beauty Studio Showcase',
+    title: 'Grow Your Career — Beauty Recruitment',
     category: 'Salon & Beauty',
-    client: 'Velvet Hair & Skin Studio Dubai',
-    desc: 'High-contrast typography and minimalist luxury composition crafted for social feed advertising.',
+    client: 'Reign Beauty Bar, Dubai',
+    desc: 'Recruitment poster inviting beauty professionals to grow their career with Reign Beauty Bar in Dubai.',
     image: '/images/creative/posters/73940DB6-7A23-4D70-9230-C755272D7D66.png',
-    tags: ['Editorial Glamour', 'Social Branding'],
+    tags: ['Recruitment', 'Career Growth', 'Salon Hiring'],
   },
   {
     id: 6,
-    title: 'Luxury Hair Lounge Brand Visual',
+    title: 'Buy 2 Classic Manicures, Get 1 Free',
     category: 'Salon & Beauty',
-    client: 'Aura Hair Lounge UAE',
-    desc: 'Refined brand identity collateral designed to enhance prestige across digital and print touchpoints.',
+    client: 'Reign Beauty Bar, Dubai',
+    desc: 'Manicure offer poster promoting a buy-two-get-one-free deal at Reign Beauty Bar in Dubai.',
     image: '/images/creative/posters/73136C6D-2129-45B4-8AE0-F31C2417B22B.png',
-    tags: ['Brand Identity', 'Hairstyling'],
+    tags: ['Nail Salon Offer', 'Promotional Poster', 'Social Creative'],
   },
   {
     id: 7,
-    title: 'VIP Aesthetics Promotional Suite',
+    title: 'Join Our Luxury Beauty Team',
     category: 'Salon & Beauty',
-    client: 'Monarch Beauty Bar',
-    desc: 'Polished salon marketing creative highlighting specialty hair and aesthetics packages.',
+    client: 'Reign Beauty Bar, Dubai',
+    desc: 'Luxury beauty team recruitment poster for Reign Beauty Bar in Dubai.',
     image: '/images/creative/posters/35B60031-43B5-47D4-8864-34B97575C3E4.png',
-    tags: ['VIP Beauty', 'Social Ad Suite'],
-  },
-  {
-    id: 8,
-    title: 'Fleet Driver Recruitment Brochure',
-    category: 'Brochures & Commercial',
-    client: 'TransGulf Logistics Fleet',
-    desc: 'Corporate multi-page driver recruitment collateral with clear route information and structured compensation tables.',
-    image: '/images/creative/posters/FE536D96-D242-4733-8E9D-540C4C441F94.png',
-    tags: ['Brochure Design', 'Fleet Recruitment', 'Print Collateral'],
+    tags: ['Recruitment', 'Beauty Team', 'Print Poster'],
   },
 ];
 
-const categories = ['All', 'Dubai Campaigns', 'Salon & Beauty', 'Brochures & Commercial'];
+const categories = ['All', 'Travel Campaigns', 'Salon & Beauty'];
 
 export default function CreativeWork() {
   const [filter, setFilter] = useState('All');
@@ -206,8 +197,9 @@ export default function CreativeWork() {
                     </picture>
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070A12] via-transparent to-transparent opacity-70 group-hover:opacity-40 transition-opacity" />
                     <button
+                      type="button"
                       className="absolute top-3 end-3 p-2 rounded-full bg-[#070A12]/80 text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-all border border-white/10"
-                      aria-label="Inspect Full Poster"
+                      aria-label={`Inspect full poster: ${item.title}`}
                     >
                       <FiMaximize2 size={15} />
                     </button>

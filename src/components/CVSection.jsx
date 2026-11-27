@@ -41,11 +41,11 @@ export default function CVSection() {
                       <FiFileText size={20} />
                     </div>
                     <div>
-                      <h4 className="text-lg font-bold font-heading text-white">
+                      <h3 className="text-lg font-bold font-heading text-white">
                         Shamseer PC
-                      </h4>
+                      </h3>
                       <span className="text-xs font-mono text-[#D4AF37]">
-                        MERN Stack Developer & Creative Lead
+                        Software Developer | MERN Stack
                       </span>
                     </div>
                   </div>
@@ -163,11 +163,11 @@ export default function CVSection() {
                       <FiFileText />
                     </div>
                     <div>
-                      <h5 className="font-heading font-bold text-white text-base">
+                      <h4 className="font-heading font-bold text-white text-base">
                         Shamseer PC — Resume (PDF)
-                      </h5>
+                      </h4>
                       <p className="text-xs text-[#9AA4BC] mt-1 max-w-xs">
-                        Full-Stack MERN Developer & Commercial Creative Director
+                        Software Developer | MERN Stack
                       </p>
                     </div>
                     <div className="flex flex-col w-full gap-2 pt-2">

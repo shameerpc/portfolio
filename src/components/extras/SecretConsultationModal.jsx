@@ -1,6 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiX, FiAward, FiArrowUpRight } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
+import { trackEvent } from '../../utils/analytics';
+import { whatsappUrl } from '../../utils/siteConfig';
 import { useGame } from '../../context';
 import { useLanguage } from '../../i18n';
 
@@ -10,9 +12,9 @@ export default function SecretConsultationModal() {
 
   if (!secretModalOpen) return null;
 
-  const whatsappClaimUrl = `https://wa.me/917012819002?text=${encodeURIComponent(
+  const whatsappClaimUrl = whatsappUrl(
     "Hello Shamseer, I found all 3 hidden gold coins on your portfolio! I'd like to claim the complimentary 10-minute technical/creative consultation."
-  )}`;
+  );
 
   return (
     <AnimatePresence>
@@ -25,16 +27,17 @@ export default function SecretConsultationModal() {
         >
           {/* Close button */}
           <button
+            type="button"
             onClick={() => setSecretModalOpen(false)}
             className="absolute top-4 end-4 p-2 rounded-lg text-[#94a3b8] hover:text-white hover:bg-white/10 transition-colors"
             aria-label="Close modal"
           >
-            <FiX size={18} />
+            <FiX size={18} aria-hidden="true" />
           </button>
 
           {/* Trophy badge */}
           <div className="w-16 h-16 rounded-full bg-[#D4AF37]/15 border-2 border-[#D4AF37] text-[#D4AF37] flex items-center justify-center text-3xl mx-auto shadow-[0_0_30px_rgba(212,175,55,0.4)]">
-            <FiAward />
+            <FiAward aria-hidden="true" />
           </div>
 
           <div className="space-y-2">
@@ -54,14 +57,18 @@ export default function SecretConsultationModal() {
               href={whatsappClaimUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setSecretModalOpen(false)}
+              onClick={() => {
+                trackEvent('whatsapp_click', { source: 'secret_modal' });
+                setSecretModalOpen(false);
+              }}
               className="py-3 px-5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#F5E6A8] to-[#D4AF37] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] text-[#070A12] font-sora font-bold text-xs tracking-wider flex items-center justify-center gap-2 transition-all"
             >
-              <FaWhatsapp className="text-base" />
+              <FaWhatsapp className="text-base" aria-hidden="true" />
               <span>{t('coins.claimBtn', 'Claim on WhatsApp')}</span>
-              <FiArrowUpRight />
+              <FiArrowUpRight aria-hidden="true" />
             </a>
             <button
+              type="button"
               onClick={() => setSecretModalOpen(false)}
               className="py-3 px-4 rounded-xl border border-white/10 hover:border-white/20 text-[#cbd5e1] text-xs font-mono transition-all"
             >

@@ -42,10 +42,16 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
   font-size: 16px;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-body);
+}
+
+/* Fixed navbar offset for in-page anchors and scroll-spy targets. */
+section[id] {
+  scroll-margin-top: 88px;
 }
 
 [dir="rtl"],

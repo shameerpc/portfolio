@@ -29,7 +29,7 @@ const skillCategories = [
     skills: [
       { name: 'Node.js & Express', level: 'Expert', note: 'High-throughput RESTful servers' },
       { name: 'MongoDB & Mongoose', level: 'Expert', note: 'Complex aggregation pipelines' },
-      { name: 'Redis In-Memory Caching', level: 'Advanced', note: 'Sub-millisecond data retrieval' },
+      { name: 'Redis In-Memory Caching', level: 'Advanced', note: 'Query caching for repeated reads' },
       { name: 'RESTful API Architecture', level: 'Expert', note: 'Clean contracts and documentation' },
       { name: 'RBAC & JWT Security', level: 'Expert', note: 'Multi-division access security' },
       { name: 'WebSockets & Webhooks', level: 'Proficient', note: 'Real-time dispatch synchronization' },
@@ -42,7 +42,7 @@ const skillCategories = [
     skills: [
       { name: 'Design Systems & Prototyping', level: 'Expert', note: 'Reusable component tokens & high-fidelity flows' },
       { name: 'Conversion Performance Design', level: 'Expert', note: 'High-converting commercial layouts & key visuals' },
-      { name: 'Bilingual English & Arabic UI', level: 'Expert', note: 'Seamless RTL / LTR layout composition' },
+      { name: 'Responsive UI Systems', level: 'Expert', note: 'Logical-property layouts across breakpoints' },
       { name: 'Brand Identity Systems', level: 'Advanced', note: 'Color palettes, typography grids & asset suites' },
       { name: 'Generative AI Asset Creation', level: 'Expert', note: 'ChatGPT & Gemini prompt-driven key visuals' },
       { name: 'Canva Pro Enterprise', level: 'Expert', note: 'Rapid collateral & presentation assets' },

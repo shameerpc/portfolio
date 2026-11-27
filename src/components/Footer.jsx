@@ -1,6 +1,13 @@
 import { FiLinkedin, FiGithub, FiArrowUp, FiMail, FiTv } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { cyberAudio } from '../utils/cyberAudio';
+import { trackEvent } from '../utils/analytics';
+import {
+  CONTACT_EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  whatsappUrl,
+} from '../utils/siteConfig';
 import { useLanguage } from '../i18n';
 import { useGame } from '../context';
 
@@ -29,8 +36,8 @@ export default function Footer() {
               <div className="font-sora font-bold text-sm tracking-wide text-white">
                 Shamseer PC
               </div>
-              <div className="text-[11px] text-[#64748b]">
-                Full-Stack MERN Developer · Creative Director
+              <div className="text-[11px] text-[#94A3B8]">
+                Software Developer | MERN Stack
               </div>
             </div>
           </div>
@@ -44,56 +51,63 @@ export default function Footer() {
 
             {/* Optional Retro Mode Toggle */}
             <button
+              type="button"
               onClick={toggleRetroMode}
               className={`px-3 py-1.5 rounded-full border text-[11px] font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
                 retroMode
                   ? 'bg-[#10B981]/15 border-[#10B981]/50 text-[#10B981] shadow-[0_0_12px_rgba(16,185,129,0.3)]'
                   : 'bg-white/5 border-white/10 text-[#94a3b8] hover:text-white'
               }`}
-              title="Toggle Retro CRT Scanlines overlay"
+              title="Optional retro CRT easter egg"
+              aria-label={`Retro CRT: ${retroMode ? 'ON' : 'OFF'}`}
             >
               <FiTv size={13} />
-              <span>{t('footer.retroMode', 'Retro CRT')}: {retroMode ? 'ON' : 'OFF'}</span>
+              <span>Retro CRT: {retroMode ? 'ON' : 'OFF'}</span>
             </button>
           </div>
 
           {/* Social Links & Back to Top */}
           <div className="flex items-center gap-2.5">
             <a
-              href="https://linkedin.com/in/shamseer-tech"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('linkedin_click', { source: 'footer' })}
               className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#D4AF37] text-[#cbd5e1] hover:text-[#D4AF37] transition-all"
               aria-label="LinkedIn"
             >
               <FiLinkedin size={15} />
             </a>
             <a
-              href="https://github.com/shameerpc"
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('github_click', { source: 'footer' })}
               className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#D4AF37] text-[#cbd5e1] hover:text-[#D4AF37] transition-all"
               aria-label="GitHub"
             >
               <FiGithub size={15} />
             </a>
             <a
-              href="https://wa.me/917012819002"
+              href={whatsappUrl('Hello Shamseer, I found your portfolio via the footer.')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { source: 'footer' })}
               className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#10B981] text-[#cbd5e1] hover:text-[#10B981] transition-all"
               aria-label="WhatsApp"
             >
               <FaWhatsapp size={15} />
             </a>
             <a
-              href="mailto:shamseerpcshan@gmail.com"
+              href={`mailto:${CONTACT_EMAIL}`}
+              onClick={() => trackEvent('email_click', { source: 'footer' })}
               className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#D4AF37] text-[#cbd5e1] hover:text-[#D4AF37] transition-all"
               aria-label="Email"
             >
               <FiMail size={15} />
             </a>
             <button
+              type="button"
               onClick={scrollToTop}
               className="p-2.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#070A12] transition-all ml-1 cursor-pointer"
               title="Back to top"
@@ -105,7 +119,7 @@ export default function Footer() {
         </div>
 
         {/* Legal & Attribution */}
-        <div className="flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#64748b] gap-3">
+        <div className="flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#94A3B8] gap-3">
           <div>
             {t('footer.attribution', 'Built with React · Designed & developed by Shamseer PC')}
           </div>

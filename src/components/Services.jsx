@@ -5,6 +5,8 @@ import { SectionTitle } from './ui/SectionTitle';
 import { GlassCard } from './ui/GlassCard';
 import { Reveal } from './ui/Reveal';
 import { cyberAudio } from '../utils/cyberAudio';
+import { trackEvent } from '../utils/analytics';
+import { whatsappUrl } from '../utils/siteConfig';
 
 const services = [
   {
@@ -15,7 +17,7 @@ const services = [
     outcome: 'High-concurrency full-stack platforms engineered for uptime, speed, and real enterprise business workflows.',
     bullets: [
       'Production MERN Architecture (React 19, Node.js, Express, MongoDB)',
-      'Sub-millisecond Redis Caching & State Management',
+      'MongoDB aggregation pipelines & Redis caching',
       'Role-Based Access Control (RBAC) & Secure JWT Authentication',
       'Scalable RESTful APIs, WebSockets & Automated Webhooks',
     ],
@@ -29,7 +31,7 @@ const services = [
     outcome: 'Luxury visual assets crafted to establish immediate brand authority across Dubai, Qatar, and international markets.',
     bullets: [
       'High-Converting Commercial Poster Design',
-      'Corporate Fleet & Recruitment Brochure Collateral',
+      'Commercial Poster & Recruitment Collateral',
       'Luxury Salon & Hospitality Brand Identity Systems',
       'Social Media Creative Suites & Display Assets',
     ],
@@ -55,7 +57,7 @@ const workflowSteps = [
   { step: '01', title: 'Discover', desc: 'Deep dive into your business goals, technical requirements, and target GCC audience.' },
   { step: '02', title: 'Design', desc: 'Craft clean UI architectures, wireframes, and high-impact visual prototypes.' },
   { step: '03', title: 'Build', desc: 'Write scalable MERN code, optimize database schemas, and create print/ad assets.' },
-  { step: '04', title: 'Launch & Support', desc: 'Deploy with zero downtime, conduct testing, and provide ongoing iteration support.' },
+  { step: '04', title: 'Launch & Support', desc: 'Deploy with staging checks and smoke tests, then iterate from real usage feedback.' },
 ];
 
 export default function Services() {
@@ -131,10 +133,13 @@ export default function Services() {
                 {/* WhatsApp "Get a Quote" Button */}
                 <div className="pt-4 border-t border-white/10">
                   <a
-                    href={`https://wa.me/917012819002?text=${encodeURIComponent(s.whatsappMsg)}`}
+                    href={whatsappUrl(s.whatsappMsg)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => cyberAudio.playSoftClick()}
+                    onClick={() => {
+                      cyberAudio.playSoftClick();
+                      trackEvent('whatsapp_click', { source: 'services', service: s.title });
+                    }}
                     className="w-full py-2.5 px-4 rounded-full bg-[#141A2B] hover:bg-[#D4AF37]/15 border border-white/10 hover:border-[#D4AF37] text-white hover:text-[#F5E6A8] text-xs font-heading font-semibold tracking-wide flex items-center justify-center gap-2 transition-all duration-200"
                   >
                     <FaWhatsapp className="text-[#25D366] text-sm" />
@@ -181,6 +186,37 @@ export default function Services() {
                 </div>
               ))}
             </div>
+          </div>
+        </Reveal>
+
+        {/* Freelance engagement CTA */}
+        <Reveal delay={0.25}>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-5 p-6 sm:p-8 rounded-3xl bg-[#D4AF37]/5 border border-[#D4AF37]/25">
+            <div className="space-y-1.5 text-center sm:text-start">
+              <div className="text-[11px] font-mono text-[#D4AF37] uppercase tracking-wider">
+                Project inquiry
+              </div>
+              <h5 className="text-xl font-bold font-heading text-[#F4F6FB]">
+                Have a web app, SaaS, store or campaign in mind?
+              </h5>
+              <p className="text-xs text-[#9AA4BC] font-sans">
+                Share a short brief on WhatsApp (+91 7012819002) and I&apos;ll reply with scope and next steps.
+              </p>
+            </div>
+            <a
+              href={whatsappUrl('Hello Shamseer, I have a project inquiry: web app, SaaS, e-commerce or creative work.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                cyberAudio.playSoftClick();
+                trackEvent('whatsapp_click', { source: 'services_cta' });
+              }}
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#25D366] text-[#070A12] font-heading font-bold text-xs hover:bg-[#2ee672] transition-all"
+            >
+              <FaWhatsapp className="text-base" />
+              Project Inquiry
+              <FiArrowRight className="text-xs" />
+            </a>
           </div>
         </Reveal>
       </div>

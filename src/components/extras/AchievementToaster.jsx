@@ -37,7 +37,7 @@ export default function AchievementToaster() {
             </div>
             <button
               onClick={() => dismissToast(toast.id)}
-              className="text-[#64748b] hover:text-white p-1 rounded transition-colors"
+              className="text-[#94A3B8] hover:text-white p-1 rounded transition-colors"
               aria-label="Dismiss toast"
             >
               <FiX size={14} />

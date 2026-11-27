@@ -2,6 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiTerminal, FiCornerDownLeft, FiPlay, FiWifi } from 'react-icons/fi';
 import { cyberAudio } from '../utils/cyberAudio';
+import { trackEvent } from '../utils/analytics';
+import { CV_PATH, whatsappUrl } from '../utils/siteConfig';
 import { useGame } from '../context';
 import { useLanguage } from '../i18n';
 
@@ -22,8 +24,8 @@ const COMMANDS = {
     '──────────────────────────────────────────────────────────────',
   ],
   about: [
-    'SHAMSEER PC // Full-Stack MERN Developer & Creative Director',
-    'Based in Qatar / UAE (Dubai) / India · Serving clients worldwide.',
+    'SHAMSEER PC // Software Developer · MERN Stack',
+    'Based in Kerala, India · Serving clients in India, GCC and remote.',
     'Specialized in building enterprise web applications that scale,',
     'paired with high-converting commercial ad creatives and brand assets.',
   ],
@@ -34,7 +36,7 @@ const COMMANDS = {
     '   - Multi-division holding conglomerate corporate portal with custom architecture',
     '3. MOESTAY TRAVEL ADMIN (https://moestay-admin.netlify.app/dashboard)',
     '   - Property management & analytics booking engine with Redux Toolkit',
-    '4. MYTHOUGHTSHUB (https://mythoughtshub.eu.cc/)',
+    '4. MYTHOUGHTSHUB (https://mythoughtshub.vercel.app)',
     '   - Editorial publishing platform with authenticated author workflows',
     '5. E-COMMERCE WHATSAPP INQUIRY (https://urban-vault-five.vercel.app/)',
     '   - Product listings, add-to-cart and direct WhatsApp inquiries',
@@ -42,17 +44,17 @@ const COMMANDS = {
   skills: [
     '[CORE STACK]  : React 19, Next.js, Node.js, Express, MongoDB, Redis, REST APIs, Tailwind CSS',
     '[FULL STACK]  : Redux Toolkit, Context API, RBAC Security, WebSockets, Framer Motion',
-    '[PRODUCT UI]  : Design Systems, Conversion Performance Design, Arabic / English RTL UI',
+    '[PRODUCT UI]  : Design Systems, Responsive Layouts, Tailwind CSS',
     '[GROWTH MEDIA]: High-ROAS Paid Ad Creatives, Meta Ads Manager, Product Motion Direction',
     'Competency    : Enterprise-grade architecture, scalable clean code, GCC deployment.',
   ],
   cv: [
-    'Downloading official CV: /cv/Shamseer_PC_Resume.pdf ...',
+    `Downloading official CV: ${CV_PATH} ...`,
     'File dispatched. Check your downloads folder or browser downloads manager.',
   ],
   hire: [
     'Initiating direct WhatsApp channel to Shamseer PC (+91 7012819002)...',
-    'Opening chat in a new tab. Direct reply guaranteed within 24 hours.',
+    'Opening chat in a new tab. Typical reply within 24 business hours.',
   ],
   contact: [
     'DIRECT CHANNELS:',
@@ -60,7 +62,7 @@ const COMMANDS = {
     '  - WhatsApp : +91 7012819002 (https://wa.me/917012819002)',
     '  - LinkedIn : https://linkedin.com/in/shamseer-tech',
     '  - GitHub   : https://github.com/shameerpc',
-    'Direct response guaranteed within 24 hours.',
+    'Typical response within 24 business hours.',
   ],
   konami: [
     '★ ★ ★ KONAMI CODE ACTIVATED ★ ★ ★',
@@ -104,8 +106,9 @@ export default function Terminal() {
 
     if (trimmed === 'cv') {
       unlockAchievement('recruiter');
+      trackEvent('cv_download', { source: 'terminal' });
       const link = document.createElement('a');
-      link.href = '/cv/Shamseer_PC_Resume.pdf';
+      link.href = CV_PATH;
       link.download = 'Shamseer_PC_Resume.pdf';
       document.body.appendChild(link);
       link.click();
@@ -114,8 +117,11 @@ export default function Terminal() {
 
     if (trimmed === 'hire') {
       unlockAchievement('connected');
+      trackEvent('whatsapp_click', { source: 'terminal' });
       window.open(
-        'https://wa.me/917012819002?text=Hello%20Shamseer,%20I%20am%20contacting%20you%20via%20the%20portfolio%20terminal%20to%20discuss%20a%20project.',
+        whatsappUrl(
+          'Hello Shamseer, I am contacting you via the portfolio terminal to discuss a project.'
+        ),
         '_blank',
         'noopener,noreferrer'
       );
@@ -176,7 +182,7 @@ export default function Terminal() {
 
         {/* Quick Command Chips */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-          <span className="text-xs font-mono text-[#64748b] mr-1 flex items-center gap-1">
+          <span className="text-xs font-mono text-[#94A3B8] mr-1 flex items-center gap-1">
             <FiPlay className="text-[10px] text-[#D4AF37]" /> QUICK CMDS:
           </span>
           {quickChips.map((chip) => (
@@ -205,7 +211,7 @@ export default function Terminal() {
               <span className="w-3 h-3 rounded-full bg-[#10B981]/80 inline-block" />
               <span className="ml-2 text-[#94a3b8]">shamseer@portfolio ~ zsh</span>
             </div>
-            <div className="flex items-center gap-4 text-[#64748b]">
+            <div className="flex items-center gap-4 text-[#94A3B8]">
               <span className="flex items-center gap-1.5 text-[#10B981]">
                 <FiWifi className="text-xs" /> connected
               </span>

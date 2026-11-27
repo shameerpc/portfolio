@@ -34,7 +34,7 @@ export default function HiddenCoin({ id, className = '' }) {
       transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
       className={`inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-tr from-[#997D20] via-[#D4AF37] to-[#F5E6A8] border border-[#F5E6A8] text-[11px] font-bold text-[#070A12] cursor-pointer shadow-md select-none ${className}`}
       title="Found a secret gold coin! Click to collect."
-      aria-label="Collect secret gold coin"
+      aria-label="🪙 Collect secret gold coin"
     >
       🪙
     </motion.button>

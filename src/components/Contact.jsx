@@ -14,6 +14,7 @@ import {
 import { FaWhatsapp } from 'react-icons/fa';
 import { cyberAudio } from '../utils/cyberAudio';
 import { trackEvent } from '../utils/analytics';
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, whatsappUrl } from '../utils/siteConfig';
 
 const scopeOptions = [
   'Web & SaaS Development',
@@ -77,7 +78,7 @@ export default function Contact() {
 
       setStatus('success');
       cyberAudio.playLevelUp?.();
-      trackEvent('contact_form_success', { scope: formData.scope });
+      trackEvent('contact_form_submit', { scope: formData.scope, source: 'contact_form' });
     } catch (err) {
       console.error('Contact form error:', err);
       setStatus('error');
@@ -99,9 +100,9 @@ export default function Contact() {
     setErrorMessage('');
   };
 
-  const whatsappDirectUrl = `https://wa.me/917012819002?text=${encodeURIComponent(
+  const whatsappDirectUrl = whatsappUrl(
     `Hello Shamseer, I'm reaching out from your portfolio regarding a new ${formData.scope} project.`
-  )}`;
+  );
 
   return (
     <section className="relative py-24 sm:py-32 bg-[#070A12] border-t border-white/5 overflow-hidden" id="contact">
@@ -113,7 +114,7 @@ export default function Contact() {
         <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#F5E6A8] text-xs font-mono uppercase tracking-wider mb-4">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-            <span>Direct Inquiries · Open for Q4 & 2027 Bookings</span>
+            <span>Direct Inquiries · Full-Time Roles &amp; Projects</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-black font-sora tracking-tight text-white mb-4">
             Let&apos;s build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#F5E6A8] to-[#D4AF37]">remarkable</span>
@@ -145,12 +146,12 @@ export default function Contact() {
               <div className="space-y-3.5">
                 {/* Primary WhatsApp */}
                 <a
-                  href="https://wa.me/917012819002?text=Hello%20Shamseer,%20I%20would%20like%20to%20discuss%20a%20new%20project."
+                  href={whatsappUrl('Hello Shamseer, I would like to discuss a new project.')}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => {
                     cyberAudio.playSoftClick();
-                    trackEvent('contact_whatsapp_click');
+                    trackEvent('whatsapp_click', { source: 'contact' });
                   }}
                   className="p-4 rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 hover:border-[#10B981] hover:bg-[#10B981]/15 transition-all flex items-center gap-4 group"
                 >
@@ -170,10 +171,10 @@ export default function Contact() {
 
                 {/* Email */}
                 <a
-                  href="mailto:shamseerpcshan@gmail.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   onClick={() => {
                     cyberAudio.playSoftClick();
-                    trackEvent('contact_email_click');
+                    trackEvent('email_click', { source: 'contact' });
                   }}
                   className="p-4 rounded-xl bg-[#141A2B]/60 border border-white/10 hover:border-[#D4AF37]/50 hover:bg-[#141A2B] transition-all flex items-center gap-4 group"
                 >
@@ -181,14 +182,14 @@ export default function Contact() {
                     <FiMail className="text-xl" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-[10px] font-mono text-[#64748b] uppercase tracking-wider">
+                    <div className="text-[10px] font-mono text-[#94A3B8] uppercase tracking-wider">
                       Official Email
                     </div>
                     <div className="text-sm font-semibold text-white group-hover:text-[#D4AF37] transition-colors truncate">
-                      shamseerpcshan@gmail.com
+                      {CONTACT_EMAIL}
                     </div>
                   </div>
-                  <FiArrowUpRight className="text-[#64748b] group-hover:text-[#D4AF37] transition-colors" />
+                  <FiArrowUpRight className="text-[#94A3B8] group-hover:text-[#D4AF37] transition-colors" />
                 </a>
 
                 {/* Location */}
@@ -197,7 +198,7 @@ export default function Contact() {
                     <FiMapPin className="text-xl" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono text-[#64748b] uppercase tracking-wider">
+                    <div className="text-[10px] font-mono text-[#94A3B8] uppercase tracking-wider">
                       Engagement Hubs
                     </div>
                     <div className="text-sm font-medium text-[#cbd5e1]">
@@ -217,23 +218,23 @@ export default function Contact() {
 
               {/* Social Channels */}
               <div className="pt-2 border-t border-white/10 flex items-center justify-between">
-                <span className="text-xs font-mono text-[#64748b]">PROFESSIONAL NETWORKS:</span>
+                <span className="text-xs font-mono text-[#94A3B8]">PROFESSIONAL NETWORKS:</span>
                 <div className="flex items-center gap-2.5">
                   <a
-                    href="https://linkedin.com/in/shamseer-tech"
+                    href={LINKEDIN_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackEvent('contact_linkedin_click')}
+                    onClick={() => trackEvent('linkedin_click', { source: 'contact' })}
                     className="p-2.5 rounded-lg bg-[#141A2B] border border-white/10 hover:border-[#D4AF37] text-[#cbd5e1] hover:text-[#D4AF37] transition-all"
                     aria-label="LinkedIn Profile"
                   >
                     <FiLinkedin size={16} />
                   </a>
                   <a
-                    href="https://github.com/shameerpc"
+                    href={GITHUB_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackEvent('contact_github_click')}
+                    onClick={() => trackEvent('github_click', { source: 'contact' })}
                     className="p-2.5 rounded-lg bg-[#141A2B] border border-white/10 hover:border-[#D4AF37] text-[#cbd5e1] hover:text-[#D4AF37] transition-all"
                     aria-label="GitHub Profile"
                   >
@@ -276,6 +277,7 @@ export default function Contact() {
                       href={whatsappDirectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent('whatsapp_click', { source: 'contact_success' })}
                       className="px-5 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-xs font-mono font-bold tracking-wider transition-all flex items-center gap-2"
                     >
                       <FaWhatsapp className="text-sm" />
@@ -357,6 +359,7 @@ export default function Contact() {
                       Estimated Budget Range (USD)
                     </label>
                     <select
+                      aria-label="Estimated Budget Range (USD)"
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full px-4 py-3 bg-[#141A2B]/80 border border-white/10 focus:border-[#D4AF37] text-white rounded-xl text-base sm:text-sm focus:outline-none focus:ring-1 focus:ring-[#D4AF37] transition-all"

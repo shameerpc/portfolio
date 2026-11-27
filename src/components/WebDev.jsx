@@ -1,11 +1,21 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiExternalLink, FiChevronLeft, FiChevronRight, FiCheckCircle, FiLock } from 'react-icons/fi';
+import {
+  FiExternalLink,
+  FiChevronLeft,
+  FiChevronRight,
+  FiCheckCircle,
+  FiLock,
+  FiLayers,
+  FiX,
+} from 'react-icons/fi';
 import { FaGithub } from 'react-icons/fa';
 import { SectionTitle } from './ui/SectionTitle';
 import { GlassCard } from './ui/GlassCard';
 import { Reveal } from './ui/Reveal';
 import { cyberAudio } from '../utils/cyberAudio';
+import { trackEvent } from '../utils/analytics';
+import { GITHUB_URL } from '../utils/siteConfig';
 import { useLanguage } from '../i18n';
 import { useGame } from '../context';
 import TiltCard from './extras/TiltCard';
@@ -14,76 +24,111 @@ const projects = [
   {
     id: 'value-fm',
     title: 'Value FM Operations Platform',
-    category: 'Enterprise SaaS',
-    filterTag: 'Qatar',
-    region: '🇶🇦 Qatar & Dubai',
+    category: 'Enterprise SaaS · Qatar & UAE',
+    filterTags: ['Full-Stack (MERN)', 'Node.js / Backend', 'React / Next.js'],
     live: 'https://valuefm.com.qa',
     repoType: 'enterprise',
-    ndaText: 'Enterprise Architecture (Private Repository / NDA Protected)',
-    problem: 'Facility maintenance operations struggled with dispatch bottlenecks, manual paperwork, and delayed SLA reporting across commercial sites.',
-    solution: 'Architected an automated MERN platform with Redis in-memory caching, real-time ticket dispatching, and predictive maintenance tracking.',
-    result: 'Delivered real-time dispatch dashboards and automated SLA compliance tracking across Qatar and Dubai commercial facilities.',
-    stack: ['React.js', 'Node.js', 'Express', 'MongoDB', 'Redis', 'Tailwind CSS'],
+    repoLabel: 'Private Repo / NDA',
+    problem: 'Facility operations had dispatch bottlenecks, manual paperwork, and SLA reporting delays.',
+    solution: 'MERN platform with Redis caching, real-time ticket dispatch via Socket.IO, and automated SLA reporting.',
+    result: 'Real-time dispatch dashboards and automated SLA compliance across Qatar/Dubai facilities.',
+    architectureBullets: [
+      'REST API design',
+      'Redis caching',
+      'MongoDB aggregation for SLA reports',
+      'Socket.IO real-time dispatch',
+      'Role-scoped routes',
+    ],
+    stack: ['React.js', 'Node.js', 'Express', 'MongoDB', 'Redis', 'Socket.IO', 'Tailwind CSS'],
     images: ['/images/webdev/valufm1.png', '/images/webdev/valuefm2.png'],
   },
   {
     id: 'al-shareef',
     title: 'Al Shareef Holding Group Portal',
-    category: 'Corporate Portal',
-    filterTag: 'Qatar',
-    region: '🇶🇦 Qatar',
+    category: 'Multi-Division Corporate CMS · Qatar',
+    filterTags: ['Full-Stack (MERN)', 'Node.js / Backend', 'React / Next.js'],
     live: 'https://alshareef.com.qa',
     repoType: 'enterprise',
-    ndaText: 'Enterprise Architecture (Private Repository / NDA Protected)',
-    problem: 'Multi-division conglomerate needed a unified executive interface to manage real estate, trading, hospitality, and facility units securely.',
-    solution: 'Engineered a high-security holding group portal with granular Role-Based Access Control (RBAC), multi-tenant division routing, and audit logs.',
-    result: 'Engineered role-based access control (RBAC) security and multi-division management portals across 4 commercial subsidiaries.',
-    stack: ['React.js', 'Node.js', 'MongoDB', 'RBAC Security', 'Webhooks'],
+    repoLabel: 'Private Repo / NDA',
+    problem: 'Multi-division group needed a unified secure CMS.',
+    solution: 'RBAC + JWT secured portal with division-scoped routing and webhooks.',
+    result: 'Unified management across commercial divisions.',
+    architectureBullets: [
+      'Granular RBAC matrices',
+      'JWT middleware',
+      'Division-scoped data access',
+      'Webhook event pipeline',
+      'MongoDB schema design',
+    ],
+    stack: ['React.js', 'Node.js', 'Express', 'MongoDB', 'RBAC', 'JWT', 'Webhooks'],
     images: ['/images/webdev/alshareefholding.png', '/images/webdev/alshareef2.png'],
+  },
+  {
+    id: 'crm-dashboard',
+    title: 'CRM Dashboard',
+    category: 'SaaS Admin · Frontend / Full-Stack',
+    filterTags: ['React / Next.js'],
+    live: 'https://crm-dashboard-pi-lemon.vercel.app',
+    repoType: 'private',
+    repoLabel: 'Private Project',
+    problem: 'Admin workflows needed typed, fast data-heavy UI.',
+    solution: 'Typed Next.js dashboard with TanStack Query caching and a shadcn/ui component system.',
+    result: 'Streamlined CRM administration workflows.',
+    architectureBullets: [
+      'TypeScript domain types',
+      'Server/client data boundaries',
+      'TanStack Query cache invalidation',
+      'Reusable UI primitives',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query'],
+    images: ['/images/webdev/valufm2.png', '/images/webdev/valuefm2.png'],
   },
   {
     id: 'moestay',
     title: 'Moestay Travel Admin Dashboard',
-    category: 'Web apps',
-    filterTag: 'Web apps',
-    region: '🌍 International',
+    category: 'Travel Operations Admin',
+    filterTags: ['Full-Stack (MERN)', 'React / Next.js'],
     live: 'https://moestay-admin.netlify.app/dashboard',
     repoType: 'github',
-    githubUrl: 'https://github.com/shamseerpc',
-    problem: 'Travel managers needed a streamlined dashboard to monitor room inventory, track bookings, and evaluate revenue trends without UI lag.',
-    solution: 'Built a responsive admin analytics suite powered by Redux Toolkit for seamless client-side state caching and fast data visualization.',
-    result: 'Architected multi-property scheduling, guest management, and transparent booking revenue analytics.',
+    githubUrl: GITHUB_URL,
+    architectureBullets: [
+      'Redux Toolkit slices for inventory/bookings',
+      'REST API contracts',
+      'Responsive analytics views',
+    ],
     stack: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'Node.js', 'REST APIs'],
     images: ['/images/webdev/moestay.png', '/images/webdev/moestay2.png', '/images/webdev/moestay3.png'],
   },
   {
     id: 'my-thoughts-hub',
     title: 'MyThoughtsHub Editorial Platform',
-    category: 'Web apps',
-    filterTag: 'Web apps',
-    region: '🌍 International',
-    live: 'https://mythoughtshub.eu.cc/',
+    category: 'Editorial / Publishing Platform',
+    filterTags: ['Full-Stack (MERN)', 'Node.js / Backend', 'React / Next.js'],
+    live: 'https://mythoughtshub.vercel.app',
     repoType: 'github',
-    githubUrl: 'https://github.com/shamseerpc',
-    problem: 'Content creators needed a lightweight, high-performance editorial publishing platform with clean reading experiences and user discussion.',
-    solution: 'Engineered a full-stack publishing web app with JWT authentication, rich-text markdown rendering, threaded comments, and SEO optimization.',
-    result: 'Developed full-stack editorial publishing system with JWT authentication and structured SEO indexing.',
+    githubUrl: GITHUB_URL,
+    architectureBullets: [
+      'JWT auth flows',
+      'Author/editor roles',
+      'MongoDB article/comment models',
+      'SEO-friendly rendering',
+    ],
     stack: ['React.js', 'Node.js', 'Express', 'MongoDB', 'JWT Auth'],
     images: ['/images/webdev/mythoughts.png', '/images/webdev/mythoughtshub2.png'],
   },
   {
-    id: 'ecommerce-whatsapp-inquiry',
-    title: 'E-commerce WhatsApp Inquiry Platform',
-    category: 'E-commerce',
-    filterTag: 'Web apps',
-    region: '🌍 International',
+    id: 'urban-vault',
+    title: 'Urban Vault — WhatsApp Mini Store',
+    category: 'E-Commerce Demo',
+    filterTags: ['E-Commerce', 'React / Next.js'],
     live: 'https://urban-vault-five.vercel.app/',
     repoType: 'private',
-    repoLabel: 'Private Project',
-    ndaText: 'Private Project (Source not published)',
-    problem: 'Shoppers needed a quicker way to ask about products than abandoning a catalogue for a separate contact form.',
-    solution: 'Built a product listing with add-to-cart functionality and direct WhatsApp inquiries that carry product context into the chat.',
-    result: 'Customers can browse items, build a cart, and open a ready-to-send WhatsApp inquiry in a single tap.',
+    repoLabel: 'Private Project / Demo',
+    architectureBullets: [
+      'Product catalogue data model',
+      'Client-side cart reducer/state',
+      'WhatsApp deep-link query construction with product context',
+    ],
     stack: ['React.js', 'Tailwind CSS', 'Cart State', 'WhatsApp Deep Links'],
     images: [
       '/images/webdev/AdobeExpressPhotos_2d03b32c0f7344a2a8ba7c7d1ede762d_CopyEdited.png',
@@ -93,7 +138,7 @@ const projects = [
   },
 ];
 
-const filterOptions = ['All', 'Qatar', 'Web apps'];
+const filterOptions = ['All', 'Full-Stack (MERN)', 'Node.js / Backend', 'React / Next.js', 'E-Commerce'];
 
 function ProjectCarousel({ images, title, onInteract }) {
   const [current, setCurrent] = useState(0);
@@ -177,16 +222,58 @@ export default function WebDev() {
   const { t } = useLanguage();
   const { playerClass, unlockAchievement } = useGame();
   const [activeFilter, setActiveFilter] = useState('All');
+  const [activeProject, setActiveProject] = useState(null);
+  const closeButtonRef = useRef(null);
 
   const isDevClass = playerClass === 'developer';
 
+  const filterLabels = {
+    All: t('work.filterAll', 'All'),
+    'Full-Stack (MERN)': t('work.filterFullStackMern', 'Full-Stack (MERN)'),
+    'Node.js / Backend': t('work.filterNodeBackend', 'Node.js / Backend'),
+    'React / Next.js': t('work.filterReactNext', 'React / Next.js'),
+    'E-Commerce': t('work.filterEcommerce', 'E-Commerce'),
+  };
+
   const filteredProjects = activeFilter === 'All'
     ? projects
-    : projects.filter((p) => p.filterTag === activeFilter);
+    : projects.filter((p) => p.filterTags.includes(activeFilter));
 
   const handleInteraction = () => {
     unlockAchievement('explorer');
   };
+
+  const closeArchitecture = useCallback(() => {
+    setActiveProject(null);
+  }, []);
+
+  const openArchitecture = (project) => {
+    cyberAudio.playSoftClick?.();
+    handleInteraction();
+    setActiveProject(project);
+  };
+
+  // Escape to close, backdrop close (on the wrapper), and initial focus on the
+  // close button keep the architecture drawer keyboard accessible.
+  useEffect(() => {
+    if (!activeProject) return undefined;
+
+    const previouslyFocused = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') closeArchitecture();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (typeof previouslyFocused?.focus === 'function') previouslyFocused.focus();
+    };
+  }, [activeProject, closeArchitecture]);
 
   return (
     <section className="relative py-28 bg-[#070A12] border-t border-white/5 overflow-hidden" id="webdev">
@@ -207,7 +294,7 @@ export default function WebDev() {
         </Reveal>
 
         {/* Filter Pills */}
-        <div className="flex items-center justify-center gap-2 mb-14">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-14">
           {filterOptions.map((f) => (
             <button
               key={f}
@@ -224,7 +311,7 @@ export default function WebDev() {
                   : 'bg-[#0E1320] border-white/10 text-[#9AA4BC] hover:text-[#F4F6FB]'
               }`}
             >
-              {f === 'All' ? t('work.filterAll', 'All Deployments') : f === 'Qatar' ? t('work.filterQatar', 'Qatar 🇶🇦') : t('work.filterWebApps', 'Web Apps')}
+              {filterLabels[f]}
             </button>
           ))}
         </div>
@@ -234,12 +321,12 @@ export default function WebDev() {
           {filteredProjects.map((p, idx) => (
             <Reveal key={p.id} delay={idx * 0.1}>
               <TiltCard maxTilt={5}>
-                <GlassCard 
+                <GlassCard
                   className={`p-6 sm:p-8 rounded-3xl group relative overflow-hidden transition-all duration-300 ${
-                    isDevClass 
-                      ? 'border-[#22D3EE]/50 shadow-[0_0_35px_rgba(34,211,238,0.2)]' 
+                    isDevClass
+                      ? 'border-[#22D3EE]/50 shadow-[0_0_35px_rgba(34,211,238,0.2)]'
                       : 'border-white/10'
-                  }`} 
+                  }`}
                   glow={isDevClass ? 'cyan' : 'gold'}
                 >
                   {/* Hover Stamp: "Mission complete ✓" */}
@@ -261,7 +348,6 @@ export default function WebDev() {
                             https://{new URL(p.live).hostname}
                           </span>
                         </div>
-                        <span className="text-[10px] text-[#D4AF37] font-semibold">{p.region}</span>
                       </div>
 
                       <ProjectCarousel images={p.images} title={p.title} onInteract={handleInteraction} />
@@ -273,37 +359,43 @@ export default function WebDev() {
                         <span className={`text-xs font-mono font-bold uppercase tracking-wider ${isDevClass ? 'text-[#22D3EE]' : 'text-[#D4AF37]'}`}>
                           {p.category}
                         </span>
-                        <span className="text-white/20">•</span>
-                        <span className="text-xs font-mono text-[#9AA4BC]">{p.region}</span>
                       </div>
 
                       <h3 className="text-2xl font-bold font-heading text-white">
                         {p.title}
                       </h3>
 
-                      {/* Problem -> Solution -> Result */}
-                      <div className="space-y-2.5 text-xs sm:text-sm font-sans pt-1">
-                        <div className="p-3 rounded-xl bg-[#070A12]/80 border border-white/5 space-y-1">
-                          <span className="text-[10px] font-mono font-bold uppercase text-[#FF3D8B] tracking-wider block">
-                            {t('work.problem', 'Challenge')}
-                          </span>
-                          <p className="text-[#9AA4BC] leading-relaxed">{p.problem}</p>
-                        </div>
+                      {/* Problem -> Solution -> Result (where published) */}
+                      {(p.problem || p.solution || p.result) && (
+                        <div className="space-y-2.5 text-xs sm:text-sm font-sans pt-1">
+                          {p.problem && (
+                            <div className="p-3 rounded-xl bg-[#070A12]/80 border border-white/5 space-y-1">
+                              <span className="text-[10px] font-mono font-bold uppercase text-[#FF3D8B] tracking-wider block">
+                                {t('work.problem', 'Challenge')}
+                              </span>
+                              <p className="text-[#9AA4BC] leading-relaxed">{p.problem}</p>
+                            </div>
+                          )}
 
-                        <div className="p-3 rounded-xl bg-[#070A12]/80 border border-white/5 space-y-1">
-                          <span className={`text-[10px] font-mono font-bold uppercase tracking-wider block ${isDevClass ? 'text-[#22D3EE]' : 'text-[#D4AF37]'}`}>
-                            {t('work.solution', 'Architecture')}
-                          </span>
-                          <p className="text-[#9AA4BC] leading-relaxed">{p.solution}</p>
-                        </div>
+                          {p.solution && (
+                            <div className="p-3 rounded-xl bg-[#070A12]/80 border border-white/5 space-y-1">
+                              <span className={`text-[10px] font-mono font-bold uppercase tracking-wider block ${isDevClass ? 'text-[#22D3EE]' : 'text-[#D4AF37]'}`}>
+                                {t('work.solution', 'Architecture')}
+                              </span>
+                              <p className="text-[#9AA4BC] leading-relaxed">{p.solution}</p>
+                            </div>
+                          )}
 
-                        <div className="p-3 rounded-xl bg-[#10B981]/5 border border-[#10B981]/20 space-y-1">
-                          <span className="text-[10px] font-mono font-bold uppercase text-[#10B981] tracking-wider block">
-                            {t('work.outcome', 'Impact')}
-                          </span>
-                          <p className="text-[#cbd5e1] leading-relaxed">{p.result}</p>
+                          {p.result && (
+                            <div className="p-3 rounded-xl bg-[#10B981]/5 border border-[#10B981]/20 space-y-1">
+                              <span className="text-[10px] font-mono font-bold uppercase text-[#10B981] tracking-wider block">
+                                {t('work.outcome', 'Impact')}
+                              </span>
+                              <p className="text-[#cbd5e1] leading-relaxed">{p.result}</p>
+                            </div>
+                          )}
                         </div>
-                      </div>
+                      )}
 
                       {/* Tech Chips */}
                       <div className="flex flex-wrap gap-1.5 pt-2">
@@ -317,6 +409,17 @@ export default function WebDev() {
                         ))}
                       </div>
 
+                      {/* Architecture Drawer Trigger */}
+                      <button
+                        type="button"
+                        onClick={() => openArchitecture(p)}
+                        aria-haspopup="dialog"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#141A2B]/80 hover:bg-[#1A2238] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-xs font-heading font-semibold text-[#F5E6A8] transition-all cursor-pointer"
+                      >
+                        <FiLayers size={14} className="shrink-0" />
+                        <span>{t('work.architectureHighlights', 'Architecture & Backend Highlights')}</span>
+                      </button>
+
                       {/* Action CTAs: Live Site + Code Transparency */}
                       <div className="pt-2 flex flex-wrap items-center gap-3">
                         <a
@@ -326,6 +429,7 @@ export default function WebDev() {
                           onClick={() => {
                             cyberAudio.playSoftClick?.();
                             handleInteraction();
+                            trackEvent('project_live_click', { project: p.title });
                           }}
                           className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-heading font-semibold text-xs transition-all ${
                             isDevClass
@@ -345,6 +449,7 @@ export default function WebDev() {
                             onClick={() => {
                               cyberAudio.playSoftClick?.();
                               handleInteraction();
+                              trackEvent('github_click', { project: p.title });
                             }}
                             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#141A2B] hover:bg-[#1A2238] border border-white/10 hover:border-[#D4AF37]/50 text-xs font-heading font-medium text-[#F4F6FB] hover:text-[#F5E6A8] transition-all shadow-sm"
                             title="Inspect repository on GitHub"
@@ -355,10 +460,10 @@ export default function WebDev() {
                         ) : (
                           <div
                             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0E1320] border border-white/10 text-[11px] font-mono text-[#9AA4BC]"
-                            title={p.ndaText}
+                            title={p.repoLabel}
                           >
                             <FiLock size={12} className="text-[#D4AF37] shrink-0" />
-                            <span>{p.repoLabel || 'Enterprise (Private Repo / NDA)'}</span>
+                            <span>{p.repoLabel}</span>
                           </div>
                         )}
                       </div>
@@ -370,6 +475,75 @@ export default function WebDev() {
           ))}
         </div>
       </div>
+
+      {/* Architecture & Backend Highlights Drawer */}
+      <AnimatePresence>
+        {activeProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeArchitecture}
+            className="fixed inset-0 z-[60] bg-[#070A12]/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              transition={{ duration: 0.2 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={`architecture-title-${activeProject.id}`}
+              onClick={(event) => event.stopPropagation()}
+              className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-[#0E1320] border border-[#D4AF37]/30 shadow-2xl p-6 sm:p-8"
+            >
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeArchitecture}
+                aria-label="Close architecture highlights"
+                className="absolute top-4 end-4 z-20 p-2 rounded-full bg-[#141A2B] hover:bg-[#1A2238] text-[#F4F6FB] hover:text-[#F5E6A8] border border-white/10 transition-colors cursor-pointer"
+              >
+                <FiX size={18} />
+              </button>
+
+              <div className="pe-10 space-y-1">
+                <span className={`text-[10px] font-mono font-bold uppercase tracking-wider ${isDevClass ? 'text-[#22D3EE]' : 'text-[#D4AF37]'}`}>
+                  {t('work.architectureEyebrow', 'Architecture & Backend Highlights')}
+                </span>
+                <h3
+                  id={`architecture-title-${activeProject.id}`}
+                  className="text-xl sm:text-2xl font-bold font-heading text-white"
+                >
+                  {activeProject.title}
+                </h3>
+                <p className="text-xs font-mono text-[#9AA4BC]">{activeProject.category}</p>
+              </div>
+
+              <ul className="mt-6 space-y-2.5">
+                {activeProject.architectureBullets.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="flex items-start gap-3 p-3 rounded-xl bg-[#070A12]/80 border border-white/5"
+                  >
+                    <FiCheckCircle
+                      size={15}
+                      className={`mt-0.5 shrink-0 ${isDevClass ? 'text-[#22D3EE]' : 'text-[#D4AF37]'}`}
+                    />
+                    <span className="text-sm font-sans text-[#cbd5e1] leading-relaxed">{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {activeProject.repoType !== 'github' && (
+                <p className="mt-6 pt-4 border-t border-white/10 text-xs font-sans text-[#9AA4BC] leading-relaxed">
+                  Architecture overview only — source code and client-confidential implementation details are not published.
+                </p>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

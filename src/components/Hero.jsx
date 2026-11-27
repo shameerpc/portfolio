@@ -1,72 +1,69 @@
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { FiArrowRight, FiDownload } from 'react-icons/fi';
+import { FiArrowRight, FiDownload, FiGithub } from 'react-icons/fi';
 import { FaWhatsapp, FaReact, FaNodeJs } from 'react-icons/fa';
-import { SiMongodb, SiMeta, SiGooglegemini } from 'react-icons/si';
+import { SiMongodb, SiNextdotjs, SiTypescript } from 'react-icons/si';
 import { cyberAudio } from '../utils/cyberAudio';
 import { Button } from './ui/Button';
-import { useLanguage } from '../i18n';
-import { useGame } from '../context';
+import { usePortfolioMode } from '../context';
 import HiddenCoin from './extras/HiddenCoin';
 import MagneticButton from './extras/MagneticButton';
 import { trackEvent } from '../utils/analytics';
+import { CV_PATH, GITHUB_URL, whatsappUrl } from '../utils/siteConfig';
 
-const clientLogos = [
-  { name: 'Value FM', domain: 'Facility Management · Qatar & Dubai' },
-  { name: 'Al Shareef Holding', domain: 'Multi-Division Group · Qatar' },
-  { name: 'Moestay', domain: 'Travel & Booking Platform' },
-  { name: 'MyThoughtsHub', domain: 'Digital Editorial Platform' },
+const engineeringChips = [
+  { name: 'React.js', icon: <FaReact className="text-[#22D3EE]" aria-hidden="true" />, pos: 'top-2 -start-6 sm:-start-8' },
+  { name: 'Node.js', icon: <FaNodeJs className="text-[#10B981]" aria-hidden="true" />, pos: 'top-1/3 -end-6 sm:-end-8' },
+  { name: 'MongoDB', icon: <SiMongodb className="text-[#10B981]" aria-hidden="true" />, pos: 'bottom-24 -start-6 sm:-start-8' },
+  { name: 'TypeScript', icon: <SiTypescript className="text-[#3b82f6]" aria-hidden="true" />, pos: '-bottom-3 end-8' },
+  { name: 'Next.js', icon: <SiNextdotjs className="text-[#F4F6FB]" aria-hidden="true" />, pos: 'bottom-8 -end-4 sm:-end-6' },
 ];
 
-const stats = [
+const metrics = [
+  { value: '2+ Years', label: 'Production Experience' },
+  { value: '40+', label: 'RESTful APIs Built' },
+  { value: '35%', label: 'Faster MongoDB Queries' },
   { value: '4+', label: 'Production Platforms' },
-  { value: '99.8%', label: 'Uptime SLA Delivered' },
-  { value: '120+', label: 'Digital & Ad Creatives' },
-  { value: '3+ Yrs', label: 'Production Experience' },
 ];
 
-const floatingChips = [
-  { name: 'React 19', icon: <FaReact className="text-[#22D3EE]" />, pos: 'top-2 -start-6 sm:-start-8' },
-  { name: 'Node.js', icon: <FaNodeJs className="text-[#10B981]" />, pos: 'top-1/3 -end-6 sm:-end-8' },
-  { name: 'MongoDB', icon: <SiMongodb className="text-[#10B981]" />, pos: 'bottom-24 -start-6 sm:-start-8' },
-  { name: 'ChatGPT & Gemini AI', icon: <SiGooglegemini className="text-[#22D3EE]" />, pos: '-bottom-3 end-8' },
-  { name: 'Meta Ads', icon: <SiMeta className="text-[#3b82f6]" />, pos: 'bottom-8 -end-4 sm:-end-6' },
+const engineeringPlatforms = [
+  { name: 'Value FM', domain: 'Facility operations · Qatar & UAE' },
+  { name: 'Al Shareef Holding', domain: 'Corporate portal · Qatar' },
+  { name: 'Moestay', domain: 'Travel administration' },
+  { name: 'MyThoughtsHub', domain: 'Editorial publishing' },
+];
+
+const freelanceDeliveries = [
+  { name: 'Web & SaaS', domain: 'Full-stack product builds' },
+  { name: 'Urban Vault', domain: 'WhatsApp Mini Store · E-commerce' },
+  { name: 'Reign Beauty Bar', domain: 'Salon & recruitment posters' },
+  { name: 'SM Travels', domain: 'Intercity booking campaign' },
 ];
 
 export default function Hero() {
-  const { t } = useLanguage();
-  const { playerClass, unlockAchievement } = useGame();
-  const [, setMousePos] = useState({ x: 0, y: 0 });
-  const [isEasterEgg, setIsEasterEgg] = useState(false);
+  const { isFreelance } = usePortfolioMode();
+  const platforms = isFreelance ? freelanceDeliveries : engineeringPlatforms;
 
-  const handleMouseMove = useCallback((e) => {
-    const { clientX, clientY } = e;
-    const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight / 2;
-    setMousePos({
-      x: (clientX - centerX) / centerX,
-      y: (clientY - centerY) / centerY,
-    });
+  const handleMouseMove = useCallback(() => {
+    // Reserved for the subtle ambient interaction layer; no state update means
+    // no per-mousemove re-render on the critical first paint path.
   }, []);
 
-  // Class-based primary CTA target and text
-  const primaryCta = {
-    developer: {
-      text: t('hero.ctaWorkDev', 'Inspect Web & SaaS Systems'),
-      href: '#webdev',
-    },
-    creative: {
-      text: t('hero.ctaWorkCreative', 'See My Creative Work'),
-      href: '#creative',
-    },
-    full_package: {
-      text: t('hero.ctaWorkDefault', 'View Selected Work'),
-      href: '#webdev',
-    },
-  }[playerClass] || {
-    text: t('hero.ctaWorkDefault', 'View Selected Work'),
-    href: '#webdev',
-  };
+  const headline = isFreelance ? (
+    <>
+      Web apps, SaaS &amp; e-commerce —{' '}
+      <span className="gold-gradient-text">built with an engineer&apos;s discipline.</span>
+    </>
+  ) : (
+    <>
+      Full-Stack Software Developer —{' '}
+      <span className="gold-gradient-text">MERN · Node.js · React.js · Next.js · TypeScript</span>
+    </>
+  );
+
+  const tagline = isFreelance
+    ? 'From brief to launch: product engineering, WhatsApp commerce and creative packages for clients across the GCC, India and remote teams.'
+    : 'I design and ship production web platforms — typed APIs, secure auth, fast React interfaces and optimized MongoDB data layers — for teams in India, the GCC and remote.';
 
   return (
     <section
@@ -74,31 +71,28 @@ export default function Hero() {
       onMouseMove={handleMouseMove}
       className="relative min-h-[92vh] pt-32 pb-20 flex items-center justify-center overflow-hidden bg-[#070A12]"
     >
-      {/* Soft Ambient Radial Halos */}
       <div className="absolute top-1/4 start-1/4 w-[500px] h-[500px] bg-[#D4AF37]/5 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-1/4 end-1/4 w-[450px] h-[450px] bg-[#22D3EE]/5 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Value Proposition & CTAs (7 cols) */}
           <div className="lg:col-span-7 space-y-7 text-start">
-            {/* Gold Status Pill + Hidden Coin #1 */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-start gap-3">
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0E1320] border border-[#D4AF37]/30 text-xs font-mono text-[#D4AF37] shadow-[0_2px_12px_rgba(212,175,55,0.12)]"
+                className="inline-flex items-start gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0E1320] border border-[#D4AF37]/30 text-[11px] sm:text-xs font-mono text-[#D4AF37] shadow-[0_2px_12px_rgba(212,175,55,0.12)]"
               >
-                <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-                <span>{t('hero.status', 'Available for GCC Relocation (Qatar / UAE) & Remote Contracts Worldwide | Based in Kerala, India')}</span>
+                <span className="w-2 h-2 mt-1 rounded-full bg-[#10B981] animate-pulse shrink-0" />
+                <span>
+                  Immediate Joiner · Open to Full-Time Roles in India (Bengaluru / Kerala), GCC (Dubai
+                  / Qatar) &amp; Remote
+                </span>
               </motion.div>
-
-              {/* Hidden Coin 1 */}
               <HiddenCoin id="coin-hero" />
             </div>
 
-            {/* H1 Headline */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -107,18 +101,20 @@ export default function Hero() {
             >
               <div className="text-xs sm:text-sm font-mono font-bold tracking-wider text-[#D4AF37] uppercase flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                <span>{t('hero.role', 'Full-Stack MERN Developer & Digital Product Architect')}</span>
+                <span>
+                  {isFreelance
+                    ? 'Freelance & Client Services · Web / SaaS / E-commerce / Creative'
+                    : 'Software Engineering · MERN Stack'}
+                </span>
               </div>
-              <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black font-heading tracking-tight text-[#F4F6FB] leading-[1.12]">
-                I build digital products that look{' '}
-                <span className="gold-gradient-text">premium and perform.</span>
+              <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black font-heading tracking-tight text-[#F4F6FB] leading-[1.18] max-w-4xl">
+                {headline}
               </h1>
               <p className="text-base sm:text-lg text-[#9AA4BC] font-sans font-normal leading-relaxed max-w-2xl">
-                {t('hero.tagline', 'Engineering enterprise-grade web applications and high-impact digital products for industry leaders in Qatar, Dubai, and worldwide.')}
+                {tagline}
               </p>
             </motion.div>
 
-            {/* Primary Action Button Cluster */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -128,38 +124,49 @@ export default function Hero() {
               <MagneticButton>
                 <Button
                   as="a"
-                  href={primaryCta.href}
+                  href="#webdev"
                   variant="primary"
                   size="md"
                   onClick={() => cyberAudio.playSoftClick?.()}
                   iconRight={<FiArrowRight className="text-xs rtl:rotate-180" />}
                 >
-                  {primaryCta.text}
+                  View Projects
                 </Button>
               </MagneticButton>
 
               <Button
                 as="a"
-                href="/cv/Shamseer_PC_Resume.pdf"
+                href={CV_PATH}
                 download="Shamseer_PC_Resume.pdf"
                 variant="glass"
                 size="md"
                 onClick={() => {
                   cyberAudio.playCoin?.();
                   trackEvent('cv_download', { source: 'hero' });
-                  unlockAchievement('recruiter');
                 }}
                 icon={<FiDownload className="text-sm text-[#D4AF37]" />}
               >
-                <span>{t('cv.downloadPdf', 'Download CV')}</span>
-                <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-[#D4AF37]/15 text-[#D4AF37]">
-                  PDF
-                </span>
+                <span>Download Resume (PDF)</span>
               </Button>
 
               <Button
                 as="a"
-                href="https://wa.me/917012819002?text=Hello%20Shamseer,%20I%20would%20like%20to%20discuss%20a%20project."
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="cyan"
+                size="md"
+                onClick={() => trackEvent('github_click', { profile: 'Shamseer PC' })}
+                icon={<FiGithub className="text-sm" />}
+              >
+                GitHub
+              </Button>
+
+              <Button
+                as="a"
+                href={whatsappUrl(
+                  'Hello Shamseer, I would like to discuss a full-time role or a project.'
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="whatsapp"
@@ -167,55 +174,52 @@ export default function Hero() {
                 onClick={() => {
                   cyberAudio.playSoftClick?.();
                   trackEvent('whatsapp_click', { source: 'hero' });
-                  unlockAchievement('connected');
                 }}
                 icon={<FaWhatsapp className="text-base" />}
               >
-                WhatsApp me
+                WhatsApp / Contact
               </Button>
             </motion.div>
 
-            {/* Trust Row: Real Clients */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.6 }}
               className="pt-6 border-t border-white/10 space-y-4"
             >
-              <div className="text-[11px] font-mono text-[#9AA4BC] uppercase tracking-wider flex items-center gap-2">
-                <span>{t('hero.trustedBy', 'TRUSTED BY REAL PLATFORMS IN THE GCC')}</span>
+              <div className="text-[11px] font-mono text-[#9AA4BC] uppercase tracking-wider">
+                {isFreelance ? 'Selected client deliveries' : 'Production platforms delivered'}
               </div>
               <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs font-heading font-semibold text-[#F4F6FB]/85">
-                {clientLogos.map((client) => (
+                {platforms.map((platform) => (
                   <div
-                    key={client.name}
-                    className="px-3 py-1.5 rounded-lg bg-[#0E1320]/80 border border-white/5 hover:border-[#D4AF37]/30 transition-colors"
+                    key={platform.name}
+                    className="px-3 py-1.5 rounded-lg bg-[#0E1320]/80 border border-white/5"
                   >
-                    <span className="text-[#F5E6A8]">{client.name}</span>
+                    <span className="text-[#F5E6A8]">{platform.name}</span>
+                    <span className="ms-2 text-[10px] font-mono text-[#9AA4BC] hidden sm:inline">
+                      {platform.domain}
+                    </span>
                   </div>
                 ))}
               </div>
 
-              {/* Verified Count-up Stats Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                {stats.map((st) => (
+                {metrics.map((metric) => (
                   <div
-                    key={st.label}
+                    key={metric.label}
                     className="p-3 rounded-xl bg-[#0E1320]/60 border border-white/5"
                   >
                     <div className="text-lg sm:text-xl font-black font-heading text-[#F4F6FB]">
-                      {st.value}
+                      {metric.value}
                     </div>
-                    <div className="text-[11px] font-mono text-[#9AA4BC]">
-                      {st.label}
-                    </div>
+                    <div className="text-[11px] font-mono text-[#9AA4BC]">{metric.label}</div>
                   </div>
                 ))}
               </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Shamseer's Real Photo with Gold Glow Ring & Orbiting Tech Chips (5 cols) */}
           <div className="lg:col-span-5 flex justify-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
@@ -223,58 +227,36 @@ export default function Hero() {
               transition={{ delay: 0.25, duration: 0.7 }}
               className="relative w-[280px] sm:w-[340px] xl:w-[380px] aspect-square"
             >
-              {/* Outer Golden Glow Halo */}
               <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#D4AF37]/20 via-[#F5E6A8]/10 to-transparent blur-2xl pointer-events-none" />
-
-              {/* Rotating Gold Accent Ring */}
               <div className="absolute inset-0 rounded-full border border-[#D4AF37]/25 animate-spin-slow pointer-events-none" />
 
-              {/* Main Photo Container */}
-              <div
-                className="relative w-full h-full rounded-full p-2.5 bg-gradient-to-b from-[#D4AF37]/40 via-white/5 to-[#0E1320] shadow-[0_0_50px_rgba(212,175,55,0.2)] group cursor-pointer"
-                onClick={() => {
-                  cyberAudio.playSoftClick?.();
-                  setIsEasterEgg(!isEasterEgg);
-                }}
-                title="Click to toggle portrait style"
-              >
+              <div className="relative w-full h-full rounded-full p-2.5 bg-gradient-to-b from-[#D4AF37]/40 via-white/5 to-[#0E1320] shadow-[0_0_50px_rgba(212,175,55,0.2)]">
                 <div className="w-full h-full rounded-full overflow-hidden bg-[#0A0D18] relative">
                   <picture>
                     <source srcSet="/images/about/shamseer-photo.webp" type="image/webp" />
                     <img
-                      src={
-                        isEasterEgg
-                          ? '/images/about/avatar_cyber.jpg'
-                          : '/images/about/shamseer-photo.jpg'
-                      }
-                      alt="Shamseer PC - Full-Stack Developer & Creative Director"
+                      src="/images/about/shamseer-photo.jpg"
+                      alt="Shamseer PC — Full-Stack Software Developer"
                       width="400"
                       height="400"
                       decoding="async"
                       fetchPriority="high"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover object-top"
                       onError={(e) => {
                         e.currentTarget.src = '/images/about/profile.jpg';
                       }}
                     />
                   </picture>
-
-                  {/* Dark Vignette Bottom Gradient */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070A12]/80 via-transparent to-transparent pointer-events-none" />
                 </div>
               </div>
 
-              {/* Orbiting Tech Chips */}
-              {floatingChips.map((chip, idx) => (
+              {engineeringChips.map((chip, idx) => (
                 <motion.div
                   key={chip.name}
                   animate={{ y: [0, -6, 0] }}
-                  transition={{
-                    duration: 3 + idx * 0.5,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                  className={`absolute ${chip.pos} z-20 px-3 py-1.5 rounded-full bg-[#0E1320]/90 border border-white/10 hover:border-[#D4AF37]/50 shadow-[0_4px_20px_rgba(0,0,0,0.6)] backdrop-blur-md flex items-center gap-2 text-xs font-mono text-[#F4F6FB] transition-colors`}
+                  transition={{ duration: 3 + idx * 0.5, repeat: Infinity, ease: 'easeInOut' }}
+                  className={`absolute ${chip.pos} z-20 px-3 py-1.5 rounded-full bg-[#0E1320]/90 border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.6)] backdrop-blur-md flex items-center gap-2 text-xs font-mono text-[#F4F6FB]`}
                 >
                   <span className="text-sm">{chip.icon}</span>
                   <span className="hidden sm:inline font-semibold">{chip.name}</span>
