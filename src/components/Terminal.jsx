@@ -42,7 +42,7 @@ const COMMANDS = {
     '   - Product listings, add-to-cart and direct WhatsApp inquiries',
   ],
   skills: [
-    '[CORE STACK]  : React 19, Next.js, Node.js, Express, MongoDB, Redis, REST APIs, Tailwind CSS',
+    '[CORE STACK]  : React.js, Node.js, Express.js, MongoDB, TypeScript, Redis, REST APIs, Tailwind CSS',
     '[FULL STACK]  : Redux Toolkit, Context API, RBAC Security, WebSockets, Framer Motion',
     '[PRODUCT UI]  : Design Systems, Responsive Layouts, Tailwind CSS',
     '[GROWTH MEDIA]: High-ROAS Paid Ad Creatives, Meta Ads Manager, Product Motion Direction',

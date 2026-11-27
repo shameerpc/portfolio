@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { FiArrowRight, FiDownload, FiGithub } from 'react-icons/fi';
+import { FiArrowRight, FiDownload, FiGithub, FiServer } from 'react-icons/fi';
 import { FaWhatsapp, FaReact, FaNodeJs } from 'react-icons/fa';
-import { SiMongodb, SiNextdotjs, SiTypescript } from 'react-icons/si';
+import { SiMongodb, SiTypescript } from 'react-icons/si';
 import { cyberAudio } from '../utils/cyberAudio';
 import { Button } from './ui/Button';
 import { usePortfolioMode } from '../context';
@@ -16,7 +16,7 @@ const engineeringChips = [
   { name: 'Node.js', icon: <FaNodeJs className="text-[#10B981]" aria-hidden="true" />, pos: 'top-1/3 -end-6 sm:-end-8' },
   { name: 'MongoDB', icon: <SiMongodb className="text-[#10B981]" aria-hidden="true" />, pos: 'bottom-24 -start-6 sm:-start-8' },
   { name: 'TypeScript', icon: <SiTypescript className="text-[#3b82f6]" aria-hidden="true" />, pos: '-bottom-3 end-8' },
-  { name: 'Next.js', icon: <SiNextdotjs className="text-[#F4F6FB]" aria-hidden="true" />, pos: 'bottom-8 -end-4 sm:-end-6' },
+  { name: 'Express', icon: <FiServer className="text-[#F5E6A8]" aria-hidden="true" />, pos: 'bottom-8 -end-4 sm:-end-6' },
 ];
 
 const metrics = [
@@ -57,7 +57,7 @@ export default function Hero() {
   ) : (
     <>
       Full-Stack Software Developer —{' '}
-      <span className="gold-gradient-text">MERN · Node.js · React.js · Next.js · TypeScript</span>
+      <span className="gold-gradient-text">MERN · Node.js · React.js · Express · MongoDB</span>
     </>
   );
 
