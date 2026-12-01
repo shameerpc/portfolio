@@ -169,34 +169,33 @@ export default function About() {
                   </span>
                 </div>
 
-                <div className="mt-5 p-4 rounded-xl bg-[#070A12]/80 border border-[#D4AF37]/20">
-                  <div className="text-sm font-heading font-bold text-[#F4F6FB]">
-                    Open to India, GCC &amp; Remote
-                  </div>
-                  <div className="text-xs text-[#9AA4BC] font-sans mt-1">
-                    Typically within 24 business hours
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 text-start flex-1 content-start">
-                  {factCards.map((fact) => (
-                    <div
-                      key={fact.label}
-                      className="p-3 rounded-xl bg-[#070A12]/80 border border-white/5 space-y-1"
-                    >
-                      <div className="flex items-center gap-1.5 text-xs text-[#9AA4BC]">
-                        <span>{fact.icon}</span>
-                        <span className="font-mono text-[10px] uppercase">{fact.label}</span>
-                      </div>
-                      <div className="text-xs font-sans font-medium text-[#F4F6FB] leading-snug">
-                        {fact.value}
-                      </div>
+                <div className="mt-4 flex flex-1 flex-col justify-center gap-4">
+                  <div className="p-3.5 rounded-xl bg-[#070A12]/80 border border-[#D4AF37]/20">
+                    <div className="text-sm font-heading font-bold text-[#F4F6FB]">
+                      Open to India, GCC &amp; Remote
                     </div>
-                  ))}
-                </div>
+                  </div>
 
-                <div className="pt-4 mt-auto border-t border-white/10 text-xs font-mono text-[#9AA4BC]">
-                  Software Developer | MERN Stack
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-start">
+                    {factCards.map((fact) => (
+                      <div
+                        key={fact.label}
+                        className="p-3 rounded-xl bg-[#070A12]/80 border border-white/5 space-y-1"
+                      >
+                        <div className="flex items-center gap-1.5 text-xs text-[#9AA4BC]">
+                          <span>{fact.icon}</span>
+                          <span className="font-mono text-[10px] uppercase">{fact.label}</span>
+                        </div>
+                        <div className="text-xs font-sans font-medium text-[#F4F6FB] leading-snug">
+                          {fact.value}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="pt-4 border-t border-white/10 text-xs font-mono text-[#9AA4BC]">
+                    Software Developer | MERN Stack
+                  </div>
                 </div>
               </GlassCard>
             </Reveal>

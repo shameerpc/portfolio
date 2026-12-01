@@ -98,10 +98,10 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <div className="lg:col-span-7 space-y-7 text-start">
-            <HeroReveal delay={0} className="flex items-start gap-3">
-              <div className="inline-flex items-start gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0E1320] border border-[#D4AF37]/30 text-[11px] sm:text-xs font-mono text-[#D4AF37] shadow-[0_2px_12px_rgba(212,175,55,0.12)]">
+            <HeroReveal delay={0} className="flex items-center gap-3">
+              <div className="inline-flex items-start gap-2.5 max-w-full min-w-0 px-3.5 py-1.5 rounded-full bg-[#0E1320] border border-[#D4AF37]/30 text-[11px] sm:text-xs font-mono text-[#D4AF37] shadow-[0_2px_12px_rgba(212,175,55,0.12)]">
                 <span className="w-2 h-2 mt-1 rounded-full bg-[#10B981] animate-pulse shrink-0" />
-                <span>
+                <span className="leading-snug">
                   Immediate Joiner · Open to Full-Time Roles in India (Bengaluru / Kerala), GCC (Dubai
                   / Qatar) &amp; Remote
                 </span>

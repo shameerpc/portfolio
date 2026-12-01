@@ -8,6 +8,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Footer from './components/Footer';
 import AchievementToaster from './components/extras/AchievementToaster';
+import BrandIntro from './components/extras/BrandIntro';
 
 // Below-the-fold sections are code-split so the Hero paints immediately.
 const Services = lazy(() => import('./components/Services'));
@@ -35,7 +36,7 @@ function AppContent() {
   const { isFreelance } = usePortfolioMode();
   const { confettiActive } = useGame();
 
-  // Recruiters and crawlers land directly on the Hero — no intro gate, no dimmer.
+  // Keep navigation predictable: no hash jump or autofocus; the one-time intro never locks scroll.
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if ('scrollRestoration' in window.history) {
@@ -59,6 +60,8 @@ function AppContent() {
 
   return (
     <div className="relative min-h-screen bg-[#070A12] text-[#F4F6FB] selection:bg-[#D4AF37] selection:text-[#070A12] font-sans">
+      <BrandIntro />
+
       <Suspense fallback={null}>
         <CustomCursor />
       </Suspense>
