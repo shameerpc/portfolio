@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { FiArrowRight, FiDownload, FiGithub, FiServer } from 'react-icons/fi';
 import { FaWhatsapp, FaReact, FaNodeJs } from 'react-icons/fa';
 import { SiMongodb, SiTypescript } from 'react-icons/si';
@@ -40,8 +40,29 @@ const freelanceDeliveries = [
   { name: 'SM Travels', domain: 'Intercity booking campaign' },
 ];
 
+// Total entrance stays under 0.8s: 0.42s duration + max 0.34s stagger delay.
+function HeroReveal({ children, delay = 0, className = '' }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.42, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export default function Hero() {
   const { isFreelance } = usePortfolioMode();
+  const shouldReduceMotion = useReducedMotion();
   const platforms = isFreelance ? freelanceDeliveries : engineeringPlatforms;
 
   const handleMouseMove = useCallback(() => {
@@ -77,7 +98,7 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <div className="lg:col-span-7 space-y-7 text-start">
-            <div className="flex items-start gap-3">
+            <HeroReveal delay={0} className="flex items-start gap-3">
               <div className="inline-flex items-start gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0E1320] border border-[#D4AF37]/30 text-[11px] sm:text-xs font-mono text-[#D4AF37] shadow-[0_2px_12px_rgba(212,175,55,0.12)]">
                 <span className="w-2 h-2 mt-1 rounded-full bg-[#10B981] animate-pulse shrink-0" />
                 <span>
@@ -86,9 +107,9 @@ export default function Hero() {
                 </span>
               </div>
               <HiddenCoin id="coin-hero" />
-            </div>
+            </HeroReveal>
 
-            <div className="space-y-3">
+            <HeroReveal delay={0.06} className="space-y-3">
               <div className="text-xs sm:text-sm font-mono font-bold tracking-wider text-[#D4AF37] uppercase flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                 <span>
@@ -100,74 +121,85 @@ export default function Hero() {
               <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black font-heading tracking-tight text-[#F4F6FB] leading-[1.18] max-w-4xl">
                 {headline}
               </h1>
+            </HeroReveal>
+
+            <HeroReveal delay={0.12}>
               <p className="text-base sm:text-lg text-[#9AA4BC] font-sans font-normal leading-relaxed max-w-2xl">
                 {tagline}
               </p>
-            </div>
+            </HeroReveal>
 
             <div className="flex flex-wrap items-center gap-2 lg:gap-1.5 xl:gap-2.5 pt-1">
-              <MagneticButton className="shrink-0">
+              <HeroReveal delay={0.16} className="shrink-0">
+                <MagneticButton className="shrink-0">
+                  <Button
+                    as="a"
+                    href="#projects"
+                    variant="primary"
+                    size="md"
+                    className="shrink-0 lg:gap-1 lg:px-2.5 lg:py-1.5 lg:text-[10px] xl:gap-2 xl:px-3.5 xl:py-2 xl:text-xs"
+                    onClick={() => cyberAudio.playSoftClick?.()}
+                    iconRight={<FiArrowRight className="text-xs rtl:rotate-180" />}
+                  >
+                    View Projects
+                  </Button>
+                </MagneticButton>
+              </HeroReveal>
+
+              <HeroReveal delay={0.19} className="shrink-0">
                 <Button
                   as="a"
-                  href="#projects"
-                  variant="primary"
+                  href={CV_PATH}
+                  download="Shamseer_PC_Resume.pdf"
+                  variant="glass"
                   size="md"
                   className="shrink-0 lg:gap-1 lg:px-2.5 lg:py-1.5 lg:text-[10px] xl:gap-2 xl:px-3.5 xl:py-2 xl:text-xs"
-                  onClick={() => cyberAudio.playSoftClick?.()}
-                  iconRight={<FiArrowRight className="text-xs rtl:rotate-180" />}
+                  onClick={() => {
+                    cyberAudio.playCoin?.();
+                    trackEvent('cv_download', { source: 'hero' });
+                  }}
+                  icon={<FiDownload className="text-sm text-[#D4AF37]" />}
                 >
-                  View Projects
+                  <span>Download Resume (PDF)</span>
                 </Button>
-              </MagneticButton>
+              </HeroReveal>
 
-              <Button
-                as="a"
-                href={CV_PATH}
-                download="Shamseer_PC_Resume.pdf"
-                variant="glass"
-                size="md"
-                className="shrink-0 lg:gap-1 lg:px-2.5 lg:py-1.5 lg:text-[10px] xl:gap-2 xl:px-3.5 xl:py-2 xl:text-xs"
-                onClick={() => {
-                  cyberAudio.playCoin?.();
-                  trackEvent('cv_download', { source: 'hero' });
-                }}
-                icon={<FiDownload className="text-sm text-[#D4AF37]" />}
-              >
-                <span>Download Resume (PDF)</span>
-              </Button>
+              <HeroReveal delay={0.22} className="shrink-0">
+                <Button
+                  as="a"
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="cyan"
+                  size="md"
+                  className="shrink-0 lg:gap-1 lg:px-2.5 lg:py-1.5 lg:text-[10px] xl:gap-2 xl:px-3.5 xl:py-2 xl:text-xs"
+                  onClick={() => trackEvent('github_click', { profile: 'Shamseer PC' })}
+                  icon={<FiGithub className="text-sm" />}
+                >
+                  GitHub
+                </Button>
+              </HeroReveal>
 
-              <Button
-                as="a"
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="cyan"
-                size="md"
-                className="shrink-0 lg:gap-1 lg:px-2.5 lg:py-1.5 lg:text-[10px] xl:gap-2 xl:px-3.5 xl:py-2 xl:text-xs"
-                onClick={() => trackEvent('github_click', { profile: 'Shamseer PC' })}
-                icon={<FiGithub className="text-sm" />}
-              >
-                GitHub
-              </Button>
-
-              <Button
-                as="a"
-                href={whatsappUrl(
-                  'Hello Shamseer, I would like to discuss a full-time role or a project.'
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="whatsapp"
-                size="md"
-                className="shrink-0 lg:gap-1 lg:px-2.5 lg:py-1.5 lg:text-[10px] xl:gap-2 xl:px-3.5 xl:py-2 xl:text-xs"
-                onClick={() => {
-                  cyberAudio.playSoftClick?.();
-                  trackEvent('whatsapp_click', { source: 'hero' });
-                }}
-                icon={<FaWhatsapp className="text-base" />}
-              >
-                WhatsApp / Contact
-              </Button>
+              <HeroReveal delay={0.25} className="shrink-0">
+                <Button
+                  as="a"
+                  href={whatsappUrl(
+                    'Hello Shamseer, I would like to discuss a full-time role or a project.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="whatsapp"
+                  size="md"
+                  className="shrink-0 lg:gap-1 lg:px-2.5 lg:py-1.5 lg:text-[10px] xl:gap-2 xl:px-3.5 xl:py-2 xl:text-xs"
+                  onClick={() => {
+                    cyberAudio.playSoftClick?.();
+                    trackEvent('whatsapp_click', { source: 'hero' });
+                  }}
+                  icon={<FaWhatsapp className="text-base" />}
+                >
+                  WhatsApp / Contact
+                </Button>
+              </HeroReveal>
             </div>
 
             <div className="pt-6 border-t border-white/10 space-y-4">
@@ -189,23 +221,27 @@ export default function Hero() {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                {metrics.map((metric) => (
-                  <div
+                {metrics.map((metric, idx) => (
+                  <HeroReveal
                     key={metric.label}
+                    delay={0.24 + idx * 0.03}
                     className="p-3 rounded-xl bg-[#0E1320]/60 border border-white/5"
                   >
                     <div className="text-lg sm:text-xl font-black font-heading text-[#F4F6FB]">
                       {metric.value}
                     </div>
                     <div className="text-[11px] font-mono text-[#9AA4BC]">{metric.label}</div>
-                  </div>
+                  </HeroReveal>
                 ))}
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-[280px] sm:w-[340px] xl:w-[380px] aspect-square">
+            <HeroReveal
+              delay={0.1}
+              className="relative w-[280px] sm:w-[340px] xl:w-[380px] aspect-square"
+            >
               <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#D4AF37]/20 via-[#F5E6A8]/10 to-transparent blur-2xl pointer-events-none" />
               <div className="absolute inset-0 rounded-full border border-[#D4AF37]/25 animate-spin-slow pointer-events-none" />
 
@@ -230,18 +266,42 @@ export default function Hero() {
                 </div>
               </div>
 
-              {engineeringChips.map((chip, idx) => (
-                <motion.div
-                  key={chip.name}
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 3 + idx * 0.5, repeat: Infinity, ease: 'easeInOut' }}
-                  className={`absolute ${chip.pos} z-20 px-3 py-1.5 rounded-full bg-[#0E1320]/90 border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.6)] backdrop-blur-md flex items-center gap-2 text-xs font-mono text-[#F4F6FB]`}
-                >
-                  <span className="text-sm">{chip.icon}</span>
-                  <span className="hidden sm:inline font-semibold">{chip.name}</span>
-                </motion.div>
-              ))}
-            </div>
+              {engineeringChips.map((chip, idx) => {
+                const chipContent = (
+                  <>
+                    <span className="text-sm">{chip.icon}</span>
+                    <span className="hidden sm:inline font-semibold">{chip.name}</span>
+                  </>
+                );
+                const chipPosition = `absolute ${chip.pos} z-20`;
+                const chipPill =
+                  'px-3 py-1.5 rounded-full bg-[#0E1320]/90 border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.6)] backdrop-blur-md flex items-center gap-2 text-xs font-mono text-[#F4F6FB]';
+
+                if (shouldReduceMotion) {
+                  return (
+                    <div key={chip.name} className={chipPosition}>
+                      <div className={chipPill}>{chipContent}</div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <HeroReveal
+                    key={chip.name}
+                    delay={0.2 + idx * 0.035}
+                    className={chipPosition}
+                  >
+                    <motion.div
+                      className={chipPill}
+                      animate={{ y: [0, -6, 0] }}
+                      transition={{ duration: 3 + idx * 0.5, repeat: Infinity, ease: 'easeInOut' }}
+                    >
+                      {chipContent}
+                    </motion.div>
+                  </HeroReveal>
+                );
+              })}
+            </HeroReveal>
           </div>
         </div>
       </div>

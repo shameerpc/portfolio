@@ -158,36 +158,27 @@ export default function About() {
         </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Portrait & quick facts */}
-          <div className="lg:col-span-5">
+          {/* Availability & quick facts */}
+          <div className="lg:col-span-4">
             <Reveal delay={0.1} className="h-full">
-              <GlassCard className="p-6 sm:p-7 h-full" glow="gold">
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#0B0F1C] border border-white/10 mb-5">
-                  <picture>
-                    <source srcSet="/images/about/shamseer-about.webp" type="image/webp" />
-                    <img
-                      src="/images/about/shamseer-about.jpg"
-                      alt="Shamseer PC"
-                      loading="lazy"
-                      decoding="async"
-                      width="800"
-                      height="1000"
-                      className="w-full h-full object-cover object-top filter brightness-105"
-                      onError={(e) => {
-                        e.currentTarget.src = '/images/about/profile.jpg';
-                      }}
-                    />
-                  </picture>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E1320] via-transparent to-transparent opacity-80" />
-                  <div className="absolute bottom-4 start-4 end-4 text-start">
-                    <div className="text-base font-heading font-bold text-white">Shamseer PC</div>
-                    <div className="text-xs font-mono text-[#D4AF37]">
-                      Software Developer | MERN Stack
-                    </div>
+              <GlassCard className="p-6 sm:p-7 h-full flex flex-col" glow="gold">
+                <div className="flex items-center gap-2 pb-4 border-b border-white/10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                  <span className="text-xs font-mono text-[#D4AF37] uppercase tracking-wider">
+                    Availability &amp; Focus
+                  </span>
+                </div>
+
+                <div className="mt-5 p-4 rounded-xl bg-[#070A12]/80 border border-[#D4AF37]/20">
+                  <div className="text-sm font-heading font-bold text-[#F4F6FB]">
+                    Open to India, GCC &amp; Remote
+                  </div>
+                  <div className="text-xs text-[#9AA4BC] font-sans mt-1">
+                    Typically within 24 business hours
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-start">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 text-start flex-1 content-start">
                   {factCards.map((fact) => (
                     <div
                       key={fact.label}
@@ -203,12 +194,16 @@ export default function About() {
                     </div>
                   ))}
                 </div>
+
+                <div className="pt-4 mt-auto border-t border-white/10 text-xs font-mono text-[#9AA4BC]">
+                  Software Developer | MERN Stack
+                </div>
               </GlassCard>
             </Reveal>
           </div>
 
           {/* Narrative */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-8">
             <Reveal delay={0.2} className="h-full">
               <GlassCard className="p-7 sm:p-8 h-full flex flex-col space-y-5" glow="gold">
                 <div className="text-xs font-mono text-[#D4AF37] tracking-wider uppercase flex items-center gap-2">
